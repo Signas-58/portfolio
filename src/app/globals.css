@@ -2,15 +2,15 @@
 
 @layer base {
   :root {
-    --bg-primary: #030712;
-    --bg-secondary: #0a1122;
-    --bg-card: rgba(11, 20, 39, 0.65);
-    --border-color: rgba(0, 243, 255, 0.15);
+    --bg-primary: #050505;
+    --bg-secondary: #0a0a0a;
+    --bg-card: rgba(10, 10, 10, 0.88);
+    --border-color: rgba(255, 255, 255, 0.1);
     --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --accent-cyan: #00f3ff;
-    --accent-blue: #3b82f6;
-    --accent-glow: rgba(0, 243, 255, 0.25);
+    --text-secondary: #a1a1aa;
+    --accent-cyan: #ef4444;
+    --accent-blue: #dc2626;
+    --accent-glow: rgba(239, 68, 68, 0.25);
   }
 
   .theme-recruiter {
@@ -40,27 +40,38 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Glassmorphism Classes */
-.glass-panel {
-  background: var(--bg-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-color);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+/* Outlined Editorial Display Heading */
+.editorial-outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(239, 68, 68, 0.32);
+  user-select: none;
 }
 
-.glass-card {
+.theme-recruiter .editorial-outline-text {
+  -webkit-text-stroke: 1.5px rgba(37, 99, 235, 0.14);
+}
+
+/* Editorial Surface Classes */
+.glass-panel {
   background: var(--bg-card);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-color);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .theme-cyber .glass-card:hover {
-  border-color: rgba(0, 243, 255, 0.45);
-  box-shadow: 0 0 25px rgba(0, 243, 255, 0.18), 0 10px 30px rgba(0, 0, 0, 0.4);
-  transform: translateY(-4px);
+  border-color: rgba(239, 68, 68, 0.45);
+  box-shadow: 0 0 24px rgba(239, 68, 68, 0.12), 0 12px 32px rgba(0, 0, 0, 0.6);
+  transform: translateY(-2px);
 }
 
 .theme-recruiter .glass-card:hover {
@@ -69,19 +80,20 @@ body {
   transform: translateY(-2px);
 }
 
-/* Cyber Glow Buttons */
+/* Primary Editorial Action Buttons */
 .btn-cyber-primary {
   position: relative;
-  background: linear-gradient(135deg, rgba(0, 243, 255, 0.15) 0%, rgba(59, 130, 246, 0.25) 100%);
-  border: 1px solid #00f3ff;
-  color: #00f3ff;
-  box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
-  transition: all 0.25s ease;
+  background: #dc2626;
+  border: 1px solid #ef4444;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.25);
+  transition: all 0.2s ease;
 }
 
 .btn-cyber-primary:hover {
-  background: linear-gradient(135deg, rgba(0, 243, 255, 0.3) 0%, rgba(59, 130, 246, 0.4) 100%);
-  box-shadow: 0 0 25px rgba(0, 243, 255, 0.6);
+  background: #ef4444;
+  border-color: #f87171;
+  box-shadow: 0 0 28px rgba(239, 68, 68, 0.45);
   color: #ffffff;
 }
 
@@ -99,18 +111,18 @@ body {
   color: #ffffff;
 }
 
-/* Background Cyber Grid */
+/* Architectural Grid */
 .cyber-grid {
   background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(0, 243, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 243, 255, 0.04) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 }
 
 .theme-recruiter .cyber-grid,
 .theme-recruiter.cyber-grid {
   background-size: 40px 40px;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(37, 99, 235, 0.08) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(37, 99, 235, 0.08) 1px, transparent 1px);
 }
@@ -120,17 +132,20 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #030712;
+  background: #050505;
 }
 .theme-recruiter ::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #27272a;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #00f3ff;
+  background: #ef4444;
+}
+.theme-recruiter ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
 }
 .theme-recruiter ::-webkit-scrollbar-thumb:hover {
   background: #1d4ed8;
@@ -142,7 +157,7 @@ body {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-8px);
   }
 }
 
@@ -150,17 +165,130 @@ body {
   animation: float 4s ease-in-out infinite;
 }
 
-@keyframes pulse-cyan {
+@keyframes pulse-crimson {
   0%, 100% {
     opacity: 1;
-    box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
   }
   50% {
-    opacity: 0.6;
-    box-shadow: 0 0 20px rgba(0, 243, 255, 0.8);
+    opacity: 0.65;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.8);
   }
 }
 
 .pulse-glow {
-  animation: pulse-cyan 3s infinite;
+  animation: pulse-crimson 3s infinite;
+}
+
+/* Agentic Box-Building Reveal States: Blank -> Blur -> Typed into Existence -> Built */
+.theme-cyber.swarm-active [data-agent-target] {
+  transition:
+    opacity 450ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    outline-color 400ms ease,
+    box-shadow 450ms ease;
+}
+
+.theme-cyber.swarm-active [data-agent-target] > * {
+  transition:
+    clip-path 880ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 550ms ease,
+    filter 680ms ease;
+}
+
+.theme-cyber.swarm-active [data-agent-target] > *:nth-child(2) {
+  transition-delay: 130ms;
+}
+
+.theme-cyber.swarm-active [data-agent-target] > *:nth-child(3) {
+  transition-delay: 260ms;
+}
+
+.theme-cyber.swarm-active [data-agent-target] > *:nth-child(4) {
+  transition-delay: 390ms;
+}
+
+.theme-cyber.swarm-active [data-agent-target] > *:nth-child(5) {
+  transition-delay: 500ms;
+}
+
+/* Stage 0: Off-screen / before cursors arrive */
+.theme-cyber.swarm-active [data-agent-target][data-build-state="pending"] {
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  outline: 1px dashed rgba(56, 189, 248, 0.2);
+  outline-offset: 2px;
+}
+
+.theme-cyber.swarm-active [data-agent-target][data-build-state="pending"] > * {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+/* Stage 1: Completely blank wireframe box drawn first */
+.theme-cyber.swarm-active [data-agent-target][data-build-state="blank"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  outline: 1.5px dashed rgba(56, 189, 248, 0.85);
+  outline-offset: 3px;
+  box-shadow: inset 0 0 32px rgba(56, 189, 248, 0.1);
+}
+
+.theme-cyber.swarm-active [data-agent-target="hero-headline"][data-build-state="blank"] {
+  color: transparent !important;
+}
+
+.theme-cyber.swarm-active [data-agent-target][data-build-state="blank"] > * {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  filter: blur(8px);
+}
+
+/* Stage 2: Blurred spectral sketch begins materializing */
+.theme-cyber.swarm-active [data-agent-target][data-build-state="blur"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  outline: 1.5px dashed rgba(239, 68, 68, 0.72);
+  outline-offset: 3px;
+  box-shadow: inset 0 0 28px rgba(239, 68, 68, 0.12);
+}
+
+.theme-cyber.swarm-active [data-agent-target][data-build-state="blur"] > * {
+  opacity: 0.58;
+  filter: blur(6px);
+  clip-path: inset(0 58% 0 0);
+}
+
+/* Stage 3: Information types / sweeps left-to-right into crisp focus */
+.theme-cyber.swarm-active [data-agent-target][data-build-state="typing"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  outline: 1px dashed rgba(239, 68, 68, 0.35);
+  outline-offset: 2px;
+}
+
+.theme-cyber.swarm-active [data-agent-target][data-build-state="typing"] > * {
+  opacity: 1;
+  filter: blur(0px);
+  clip-path: inset(0 0% 0 0);
+}
+
+/* Stage 4: Settled & built */
+.theme-cyber.swarm-active [data-agent-target][data-build-state="built"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  outline: 1.5px solid transparent;
+  outline-offset: 0px;
+}
+
+.theme-cyber.swarm-active [data-agent-target][data-build-state="built"] > * {
+  opacity: 1;
+  filter: none;
+  clip-path: none;
+}
+
+.theme-recruiter [data-agent-target] {
+  opacity: 1 !important;
+  transform: none !important;
+  outline: none !important;
 }

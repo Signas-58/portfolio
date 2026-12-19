@@ -10,7 +10,6 @@ import {
   Cpu,
   Building2,
   Compass,
-  CheckCircle2
 } from 'lucide-react';
 
 export default function Skills() {
@@ -103,21 +102,21 @@ export default function Skills() {
       {/* Section Header */}
       <div className="mb-12">
         <div className="flex items-center gap-2 mb-2">
-          <span className={`w-2 h-2 rounded-full ${isRecruiterMode ? 'bg-blue-600' : 'bg-cyan-400'}`} />
+          <span className={`w-2 h-2 rounded-full ${isRecruiterMode ? 'bg-blue-600' : 'bg-red-500'}`} />
           <span className={`text-xs font-mono uppercase tracking-widest ${
-            isRecruiterMode ? 'text-blue-700 font-bold' : 'text-slate-400'
+            isRecruiterMode ? 'text-blue-700 font-bold' : 'text-red-400'
           }`}>
-            06 // TECHNICAL PROFICIENCY
+            07 // TECHNICAL PROFICIENCY
           </span>
         </div>
         <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${
-          isRecruiterMode ? 'text-slate-900' : 'text-white'
+          isRecruiterMode ? 'text-slate-900' : 'text-[#F8FAFC]'
         }`}>
-          Skills & Competencies
+          Skills &amp; Competencies
         </h2>
         <p
           className={`mt-2 text-sm sm:text-base max-w-2xl ${
-            isRecruiterMode ? 'text-slate-700' : 'text-slate-400'
+            isRecruiterMode ? 'text-slate-700' : 'text-zinc-400'
           }`}
         >
           Practical technical skills grounded in Information Systems academic training, enterprise digital banking operations, and applied projects.
@@ -126,15 +125,16 @@ export default function Skills() {
 
       {/* 6 Skill Category Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {skillGroups.map((group) => {
+        {skillGroups.map((group, idx) => {
           const Icon = group.icon;
           return (
             <div
               key={group.title}
-              className={`p-6 rounded-2xl border backdrop-blur-xl space-y-4 transition-all duration-300 ${
+              data-agent-target={`skill-card-${idx}`}
+              className={`p-6 rounded-2xl border space-y-4 transition-all duration-300 ${
                 isRecruiterMode
                   ? 'bg-white/90 border-blue-200/70 hover:border-blue-400 hover:shadow-[0_8px_30px_rgba(37,99,235,0.1)] shadow-xs text-slate-800'
-                  : 'bg-[#060c19]/80 border-cyan-500/20 hover:border-cyan-400/40 text-slate-200'
+                  : 'bg-[#0A0A0A] border-white/10 hover:border-red-500/45 text-zinc-200'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -143,7 +143,7 @@ export default function Skills() {
                     className={`p-2 rounded-lg ${
                       isRecruiterMode
                         ? 'bg-blue-100 text-blue-700'
-                        : 'bg-cyan-950/70 border border-cyan-500/30 text-cyan-400'
+                        : 'bg-red-500/10 border border-red-500/25 text-red-400'
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -152,7 +152,7 @@ export default function Skills() {
                     {group.title}
                   </h3>
                 </div>
-                <span className={`text-[10px] font-mono ${isRecruiterMode ? 'text-blue-700 font-bold' : 'text-cyan-400'}`}>
+                <span className={`text-[10px] font-mono ${isRecruiterMode ? 'text-blue-700 font-bold' : 'text-red-400'}`}>
                   {group.code}
                 </span>
               </div>
@@ -163,7 +163,7 @@ export default function Skills() {
                     key={skill.name}
                     className="flex items-center justify-between text-xs"
                   >
-                    <span className={`font-medium ${isRecruiterMode ? 'text-slate-700 font-semibold' : 'text-slate-300'}`}>
+                    <span className={`font-medium ${isRecruiterMode ? 'text-slate-700 font-semibold' : 'text-zinc-300'}`}>
                       {skill.name}
                     </span>
                     <span
@@ -175,10 +175,10 @@ export default function Skills() {
                           : skill.level === 'Practical Experience'
                           ? isRecruiterMode
                             ? 'bg-blue-50 text-blue-700 border border-blue-300 font-medium'
-                            : 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
+                            : 'bg-red-500/10 text-red-400 border border-red-500/25'
                           : isRecruiterMode
                           ? 'bg-slate-100 text-slate-600 border border-slate-300'
-                          : 'bg-slate-800 text-slate-400 border border-slate-700'
+                          : 'bg-[#050505] text-zinc-400 border border-white/10'
                       }`}
                     >
                       {skill.level}
@@ -193,16 +193,17 @@ export default function Skills() {
 
       {/* Currently Exploring Radar */}
       <div
-        className={`mt-10 p-6 rounded-2xl border backdrop-blur-xl ${
+        data-agent-target="skill-radar"
+        className={`mt-10 p-6 rounded-2xl border ${
           isRecruiterMode
             ? 'bg-white/90 border-blue-200/70 shadow-sm'
-            : 'bg-gradient-to-r from-slate-900/60 to-cyan-950/20 border-cyan-500/20'
+            : 'bg-[#0A0A0A] border-white/10'
         }`}
       >
         <div className="flex items-center gap-2 mb-3">
-          <Compass className={`w-4 h-4 ${isRecruiterMode ? 'text-blue-600' : 'text-cyan-400'}`} />
-          <h4 className={`text-xs font-mono uppercase tracking-wider ${isRecruiterMode ? 'text-blue-700 font-bold' : 'text-cyan-400'}`}>
-            Active Research & Continuous Learning Radar:
+          <Compass className={`w-4 h-4 ${isRecruiterMode ? 'text-blue-600' : 'text-red-400'}`} />
+          <h4 className={`text-xs font-mono uppercase tracking-wider ${isRecruiterMode ? 'text-blue-700 font-bold' : 'text-red-400'}`}>
+            Active Research &amp; Continuous Learning Radar:
           </h4>
         </div>
         <div className="flex flex-wrap gap-2.5">
@@ -212,7 +213,7 @@ export default function Skills() {
               className={`px-3 py-1.5 rounded-lg text-xs font-mono border ${
                 isRecruiterMode
                   ? 'bg-blue-50/80 border-blue-200 text-blue-900 font-medium'
-                  : 'bg-slate-900/80 border-cyan-500/30 text-slate-300'
+                  : 'bg-[#050505] border-white/10 text-zinc-300'
               }`}
             >
               ⚡ {tech}

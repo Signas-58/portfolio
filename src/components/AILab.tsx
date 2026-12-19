@@ -3,15 +3,11 @@
 import React, { useState, useRef } from 'react';
 import { useTheme } from '@/context/ThemeContext';
 import {
-  Terminal,
   Send,
-  Sparkles,
   Bot,
   User,
   ShieldCheck,
   RotateCcw,
-  Clock,
-  HelpCircle
 } from 'lucide-react';
 
 interface ChatMessage {
@@ -19,8 +15,24 @@ interface ChatMessage {
   text: string;
 }
 
+const TECH_QUOTES = [
+  "\"Any fool can write code that a computer can understand. Good programmers write code that humans can understand.\" — Martin Fowler",
+  "\"First, solve the problem. Then, write the code.\" — John Johnson",
+  "\"Simplicity is prerequisite for reliability.\" — Edsger W. Dijkstra",
+  "\"The best error message is the one that never shows up.\" — Thomas Fuchs",
+  "\"Make it work, make it right, make it fast.\" — Kent Beck",
+];
+
+function pickRandomQuote(): string {
+  return TECH_QUOTES[Math.floor(Math.random() * TECH_QUOTES.length)];
+}
+
+function rollD20(): number {
+  return Math.floor(Math.random() * 20) + 1;
+}
+
 const developerJokes = [
-  "Why do programmers prefer dark mode? Because light attracts bugs! 🪲 (And because TSakaneOS looks much sharper in midnight cyan).",
+  "Why do programmers prefer dark mode? Because light attracts bugs! 🪲 (And because TSakaneOS looks much sharper in pitch-black & crimson).",
   "There are only 10 types of people in the world: those who understand binary, and those who don't.",
   "A SQL query walks into a bar, walks up to two tables and asks: 'Can I join you?'",
   "Why did the developer go broke? Because he used up all his cache!",
@@ -569,19 +581,12 @@ Converting caffeine directly into clean TypeScript and resilient SQL queries... 
 
     // 24. Tech Quotes
     if (clean === 'quote' || clean.includes('inspiration')) {
-      const quotes = [
-        "\"Any fool can write code that a computer can understand. Good programmers write code that humans can understand.\" — Martin Fowler",
-        "\"First, solve the problem. Then, write the code.\" — John Johnson",
-        "\"Simplicity is prerequisite for reliability.\" — Edsger W. Dijkstra",
-        "\"The best error message is the one that never shows up.\" — Thomas Fuchs",
-        "\"Make it work, make it right, make it fast.\" — Kent Beck",
-      ];
-      return quotes[Math.floor(Math.random() * quotes.length)];
+      return pickRandomQuote();
     }
 
     // 25. Roll Dice
     if (clean === 'roll' || clean === 'roll-dice' || clean === 'dice') {
-      const roll = Math.floor(Math.random() * 20) + 1;
+      const roll = rollD20();
       if (roll === 20) {
         return `🎲 Rolling d20... Result: [ 20 ] - NATURAL 20! Critical success on hiring Tsakane. All team velocity metrics increase with advantage!`;
       }
@@ -678,21 +683,21 @@ To protect service availability, this interactive preview allows 6 exploratory q
       {/* Section Header */}
       <div className="mb-12">
         <div className="flex items-center gap-2 mb-2">
-          <span className={`w-2 h-2 rounded-full ${isRecruiterMode ? 'bg-blue-600' : 'bg-cyan-400'}`} />
+          <span className={`w-2 h-2 rounded-full ${isRecruiterMode ? 'bg-blue-600' : 'bg-red-500'}`} />
           <span className={`text-xs font-mono uppercase tracking-widest ${
-            isRecruiterMode ? 'text-blue-700 font-bold' : 'text-slate-400'
+            isRecruiterMode ? 'text-blue-700 font-bold' : 'text-red-400'
           }`}>
-            04 // INTELLIGENT AGENT SANDBOX
+            05 // INTELLIGENT AGENT SANDBOX
           </span>
         </div>
         <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${
-          isRecruiterMode ? 'text-slate-900' : 'text-white'
+          isRecruiterMode ? 'text-slate-900' : 'text-[#F8FAFC]'
         }`}>
           My AI Lab — FRIDAY Terminal
         </h2>
         <p
           className={`mt-2 text-sm sm:text-base max-w-2xl ${
-            isRecruiterMode ? 'text-slate-700' : 'text-slate-400'
+            isRecruiterMode ? 'text-slate-700' : 'text-zinc-400'
           }`}
         >
           An interactive demo preview of FRIDAY&apos;s intent engine with a 6-query session guardrail. Ask common practical questions (*&quot;Who made you?&quot;*, *&quot;What time is it?&quot;*, *&quot;How do you work?&quot;*) or test out the developer jokes (which are 100% exempt from the query count).
@@ -700,10 +705,11 @@ To protect service availability, this interactive preview allows 6 exploratory q
       </div>
 
       <div
-        className={`rounded-2xl border backdrop-blur-xl overflow-hidden transition-all duration-300 ${
+        data-agent-target="ai-lab-terminal"
+        className={`rounded-2xl border overflow-hidden transition-all duration-300 ${
           isRecruiterMode
             ? 'bg-white/95 border-blue-200/80 shadow-md'
-            : 'bg-[#050b16] border-cyan-500/30 shadow-[0_0_40px_rgba(0,243,255,0.15)]'
+            : 'bg-[#0A0A0A] border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.85)]'
         }`}
       >
         {/* Terminal Title Bar */}
@@ -711,7 +717,7 @@ To protect service availability, this interactive preview allows 6 exploratory q
           className={`flex items-center justify-between px-5 py-3 border-b text-xs font-mono ${
             isRecruiterMode
               ? 'bg-blue-50/80 border-blue-200/80 text-blue-800'
-              : 'bg-slate-900/80 border-cyan-500/20 text-cyan-400'
+              : 'bg-[#050505] border-white/10 text-red-400'
           }`}
         >
           <div className="flex items-center gap-2">
@@ -730,7 +736,7 @@ To protect service availability, this interactive preview allows 6 exploratory q
                 queriesLeft > 0
                   ? isRecruiterMode
                     ? 'bg-blue-50 border-blue-200 text-blue-700'
-                    : 'bg-cyan-950/50 border-cyan-500/30 text-cyan-300 shadow-[0_0_10px_rgba(0,243,255,0.15)]'
+                    : 'bg-red-500/10 border-red-500/30 text-red-300'
                   : 'bg-amber-500/10 border-amber-500/40 text-amber-400 animate-pulse'
               }`}
               title="6 query session lockout is active. Jokes never consume queries!"
@@ -749,7 +755,9 @@ To protect service availability, this interactive preview allows 6 exploratory q
 
             <button
               onClick={handleReset}
-              className="flex items-center gap-1 text-[11px] text-slate-400 hover:text-cyan-400 transition-colors"
+              className={`flex items-center gap-1 text-[11px] transition-colors ${
+                isRecruiterMode ? 'text-slate-600 hover:text-blue-700' : 'text-zinc-400 hover:text-red-400'
+              }`}
               title="Reset Terminal Session & 6 Queries"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -765,11 +773,11 @@ To protect service availability, this interactive preview allows 6 exploratory q
         {/* Suggested Practical Prompt Chips */}
         <div
           className={`px-5 py-3 border-b flex flex-wrap items-center justify-between gap-2 text-xs font-mono ${
-            isRecruiterMode ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/40 border-slate-800'
+            isRecruiterMode ? 'bg-slate-50 border-slate-200' : 'bg-[#080808] border-white/10'
           }`}
         >
           <div className="flex flex-wrap items-center gap-2">
-            <span className={`py-1 ${isRecruiterMode ? 'text-slate-800 font-bold' : 'text-slate-400'}`}>Try asking:</span>
+            <span className={`py-1 ${isRecruiterMode ? 'text-slate-800 font-bold' : 'text-zinc-400'}`}>Try asking:</span>
             {promptChips.map((chip, i) => (
               <button
                 key={i}
@@ -779,10 +787,10 @@ To protect service availability, this interactive preview allows 6 exploratory q
                   chip === 'joke'
                     ? isRecruiterMode
                       ? 'bg-amber-50 border-amber-300 text-amber-800 font-bold hover:bg-amber-100'
-                      : 'bg-amber-950/30 border-amber-500/40 text-amber-300 font-semibold hover:border-amber-400 hover:bg-amber-900/40 hover:shadow-[0_0_10px_rgba(245,158,11,0.2)]'
+                      : 'bg-amber-950/30 border-amber-500/40 text-amber-300 font-semibold hover:border-amber-400 hover:bg-amber-900/40'
                     : isRecruiterMode
                     ? 'bg-white border-blue-200 text-slate-800 font-medium hover:border-blue-500 hover:text-blue-700 shadow-xs'
-                    : 'bg-cyan-950/30 border-cyan-500/30 text-cyan-300 hover:border-cyan-400 hover:bg-cyan-900/40 hover:shadow-[0_0_10px_rgba(0,243,255,0.2)]'
+                    : 'bg-[#050505] border-white/15 text-zinc-200 hover:border-red-500/60 hover:text-red-400'
                 }`}
               >
                 {chip === 'joke' ? '🎭 joke (unlimited)' : chip}
@@ -790,13 +798,13 @@ To protect service availability, this interactive preview allows 6 exploratory q
             ))}
           </div>
           <div className="hidden md:flex items-center gap-1 text-[11px]">
-            <span className={isRecruiterMode ? 'text-slate-600 font-medium' : 'text-slate-400'}>🎭 Jokes are exempt from the 6-query limit</span>
+            <span className={isRecruiterMode ? 'text-slate-600 font-medium' : 'text-zinc-500'}>🎭 Jokes are exempt from the 6-query limit</span>
           </div>
         </div>
 
         {/* Chat History Log */}
         <div className={`p-5 sm:p-6 min-h-[280px] max-h-[460px] overflow-y-auto space-y-4 ${
-          isRecruiterMode ? 'bg-slate-50/70' : 'bg-transparent'
+          isRecruiterMode ? 'bg-slate-50/70' : 'bg-[#050505]/70'
         }`}>
           {messages.map((msg, index) => (
             <div
@@ -810,7 +818,7 @@ To protect service availability, this interactive preview allows 6 exploratory q
                   className={`p-2 rounded-lg flex-shrink-0 ${
                     isRecruiterMode
                       ? 'bg-blue-100 text-blue-700'
-                      : 'bg-cyan-950 border border-cyan-500/40 text-cyan-400'
+                      : 'bg-red-500/10 border border-red-500/30 text-red-400'
                   }`}
                 >
                   <Bot className="w-4 h-4" />
@@ -821,10 +829,10 @@ To protect service availability, this interactive preview allows 6 exploratory q
                   msg.sender === 'user'
                     ? isRecruiterMode
                       ? 'bg-blue-600 text-white rounded-tr-none'
-                      : 'bg-cyan-500/20 border border-cyan-400 text-cyan-200 rounded-tr-none'
+                      : 'bg-red-600/20 border border-red-500/50 text-zinc-100 rounded-tr-none'
                     : isRecruiterMode
                     ? 'bg-white border border-blue-200/80 text-slate-800 rounded-tl-none font-sans shadow-xs'
-                    : 'bg-slate-900/80 border border-slate-800 text-slate-300 rounded-tl-none font-mono'
+                    : 'bg-[#0A0A0A] border border-white/10 text-zinc-300 rounded-tl-none font-mono'
                 }`}
               >
                 {msg.text}
@@ -834,7 +842,7 @@ To protect service availability, this interactive preview allows 6 exploratory q
                   className={`p-2 rounded-lg flex-shrink-0 ${
                     isRecruiterMode
                       ? 'bg-blue-100 text-blue-700'
-                      : 'bg-slate-800 text-slate-300'
+                      : 'bg-zinc-900 border border-white/10 text-zinc-300'
                   }`}
                 >
                   <User className="w-4 h-4" />
@@ -849,7 +857,7 @@ To protect service availability, this interactive preview allows 6 exploratory q
                 className={`p-2 rounded-lg ${
                   isRecruiterMode
                     ? 'bg-blue-100 text-blue-700'
-                    : 'bg-cyan-950 border border-cyan-500/40 text-cyan-400'
+                    : 'bg-red-500/10 border border-red-500/30 text-red-400'
                 }`}
               >
                 <Bot className="w-4 h-4 animate-spin" />
@@ -858,7 +866,7 @@ To protect service availability, this interactive preview allows 6 exploratory q
                 className={`px-4 py-2 rounded-xl text-xs font-mono flex items-center gap-1.5 ${
                   isRecruiterMode
                     ? 'bg-white border border-blue-200 text-blue-700'
-                    : 'bg-slate-900/80 border border-slate-800 text-cyan-400'
+                    : 'bg-[#0A0A0A] border border-white/10 text-red-400'
                 }`}
               >
                 <span>FRIDAY is processing query</span>
@@ -871,7 +879,7 @@ To protect service availability, this interactive preview allows 6 exploratory q
         {/* Input Bar */}
         <div
           className={`p-4 border-t flex items-center gap-3 ${
-            isRecruiterMode ? 'bg-white border-blue-200/80' : 'bg-slate-950 border-slate-800'
+            isRecruiterMode ? 'bg-white border-blue-200/80' : 'bg-[#0A0A0A] border-white/10'
           }`}
         >
           <div className="relative flex-1">
@@ -888,8 +896,8 @@ To protect service availability, this interactive preview allows 6 exploratory q
               disabled={isTyping}
               className={`w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono border focus:outline-none transition-colors ${
                 isRecruiterMode
-                  ? 'bg-slate-50 border-slate-300 focus:border-blue-600 text-slate-900'
-                  : 'bg-slate-900/80 border-cyan-500/30 focus:border-cyan-400 text-slate-200 placeholder:text-slate-500'
+                  ? 'bg-slate-50 border-slate-300 focus:border-blue-600 text-slate-900 placeholder:text-slate-500'
+                  : 'bg-[#050505] border-white/15 focus:border-red-500 text-zinc-100 placeholder:text-zinc-500'
               }`}
             />
           </div>

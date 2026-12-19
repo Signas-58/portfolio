@@ -3,6 +3,7 @@
 import React from 'react';
 import { useTheme } from '@/context/ThemeContext';
 import ParticleBackground from '@/components/ParticleBackground';
+import SwarmCursors from '@/components/SwarmCursors';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import MetricsBar from '@/components/MetricsBar';
@@ -21,12 +22,15 @@ export default function Home() {
 
   return (
     <main
-      className={`relative min-h-screen cyber-grid overflow-hidden transition-colors duration-300 ${
-        isRecruiterMode ? 'bg-[#f0f4f9] text-slate-900' : 'bg-[#030712] text-slate-100'
+      className={`relative min-h-screen cyber-grid overflow-x-clip transition-colors duration-300 ${
+        isRecruiterMode ? 'bg-[#f0f4f9] text-slate-900' : 'bg-[#050505] text-[#F8FAFC]'
       }`}
     >
       {/* Zero-G Particle background */}
       <ParticleBackground />
+
+      {/* Multi-Agent Swarm Cursors (Dark Mode Desktop Only) */}
+      <SwarmCursors />
 
       {/* Navigation */}
       <Navbar />

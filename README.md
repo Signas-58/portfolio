@@ -1,5 +1,7 @@
 # TSakaneOS — Personal Developer & Information Systems Portfolio
 
+**Version:** `v0.2.1`
+
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-blue?logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)](https://www.typescriptlang.org/)
@@ -13,19 +15,15 @@
 
 ## ⚡ Key Highlights & Features
 
-1. **Dual-Theme Engine (Recruiter Mode Toggle)**
-   - **Dev / AI HUD Mode (Default):** Deep obsidian black (`#030712`), neon cyan glow accents (`#00f3ff`), subtle zero-gravity particle dust, and terminal telemetry.
-   - **Recruiter Mode:** Ultra-clean, high-contrast light slate theme designed for HR and talent acquisition managers to review qualifications, CV, and core competencies instantly.
+1. **Dual-Theme Engine (Dark Editorial & Recruiter View / Light Mode)**
+   - **Dark Editorial Systems-Architect Mode (Default):** Pitch-black canvas (`#050505`), `#0A0A0A` hairline-bordered panels (`border-white/10`), crimson (`#EF4444`) accents, subtle crimson particle dust, and 60fps element-anchored **SwarmCursors** that swirl around the pointer when idle.
+   - **Recruiter View / Light Mode:** Ultra-clean, high-contrast light slate + cobalt blue grid (`#f0f4f9` / `#2563EB`) designed for HR and talent acquisition managers to review qualifications, CV, and competencies distraction-free.
 
-2. **Zero-Gravity Levitation (Framer Motion)**
-   - Interactive floating tech badges (Python, Next.js, SQL, Cybersecurity, Linux, AI, Kubernetes) utilizing sine-wave physics loops.
+2. **Flagship Deployment Showcase & Systems Matrix**
+   - Interactive Layer-by-Layer breakdown (`L0`–`L3`) highlighting **F.R.I.D.A.Y. AI Engine**, plus a filterable **Systems Matrix** grid (**DzidzaAI**, **Campus Safety Alert System**, **Banking Operations & POS Analytics**, **Kubernetes & Defensive Security Labs**, and **aegisBTC**).
 
-3. **Featured Engineering Case Studies**
-   - **FRIDAY AI Assistant:** Voice-activated intelligent automation engine (Python, Local LLM routing, speech synthesis).
-   - **DzidzaAI:** Multilingual offline-first learning platform for Zimbabwean primary schools (SQLite local caching, low-connectivity architecture).
-   - **Campus Safety Alert System:** Real-time incident reporting and role escalation blueprint for Midlands State University.
-   - **Banking Operations & POS Analytics Dashboard:** Transaction throughput, error spike modeling, and merchant POS terminal telemetry.
-   - **Cybersecurity & Kubernetes Ops:** Container service monitoring, defensive security labs, and automated fault recovery.
+3. **Brevo Transactional Contact API & Security Hardening**
+   - Hardened `/api/contact` server route delivering direct inquiries to email via Brevo HTTP API (`BREVO_API_KEY`) with input validation, silent honeypot protection, rate limiting, `AbortController` timeouts, and response security headers (`X-Frame-Options`, `X-Content-Type-Options`, `CSP`).
 
 4. **"My AI Lab" — FRIDAY Terminal Sandbox**
    - Interactive terminal preview allowing recruiters and visitors to query verified information regarding Tsakane's background, Metbank experience, and stack with built-in guardrails and rate-limiting.
@@ -88,3 +86,9 @@ npm run start
 - **Email:** `tsakane.1578@gmail.com`
 
 © 2026 Tsakane Sithole. All rights reserved.
+
+## Changelog
+
+
+- **v0.2.1** (2026-12-19): Refine SwarmCursors staged Blank->Blur->Type reveal, Inquiry exclusion, Agents toggle, and mouse-anchored orbital swirl
+- **v0.2.0** (2026-12-19): Dark editorial systems-architect redesign, Flagship Layer 0-3 showcase, Systems Matrix, SwarmCursors, and hardened Brevo contact API & security headers

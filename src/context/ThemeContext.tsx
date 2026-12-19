@@ -1,48 +1,72 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useSyncExternalStore } from 'react';
 
 interface ThemeContextType {
   isRecruiterMode: boolean;
   toggleRecruiterMode: () => void;
   isCVModalOpen: boolean;
   setIsCVModalOpen: (open: boolean) => void;
+  isSwarmEnabled: boolean;
+  toggleSwarm: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+const emptySubscribe = () => () => { };
+
+function subscribeThemeStorage(callback: () => void) {
+  window.addEventListener('storage', callback);
+  window.addEventListener('tsakane-theme-change', callback);
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener('tsakane-theme-change', callback);
+  };
+}
+
+function getThemeSnapshot(): boolean {
+  return localStorage.getItem('tsakane_recruiter_mode') === 'true';
+}
+
+function getSwarmSnapshot(): boolean {
+  return localStorage.getItem('tsakane_swarm_enabled') !== 'false';
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [isRecruiterMode, setIsRecruiterMode] = useState<boolean>(false);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const isRecruiterMode = useSyncExternalStore(
+    subscribeThemeStorage,
+    getThemeSnapshot,
+    () => false
+  );
+  const isSwarmEnabled = useSyncExternalStore(
+    subscribeThemeStorage,
+    getSwarmSnapshot,
+    () => true
+  );
   const [isCVModalOpen, setIsCVModalOpen] = useState<boolean>(false);
-  const [mounted, setMounted] = useState<boolean>(false);
 
   useEffect(() => {
-    setMounted(true);
-    const saved = localStorage.getItem('tsakane_recruiter_mode');
-    const isRecruiter = saved === 'true';
-    setIsRecruiterMode(isRecruiter);
-    if (isRecruiter) {
+    if (!mounted) return;
+    if (isRecruiterMode) {
       document.documentElement.classList.add('theme-recruiter');
       document.body.classList.add('theme-recruiter');
     } else {
       document.documentElement.classList.remove('theme-recruiter');
       document.body.classList.remove('theme-recruiter');
     }
-  }, []);
+  }, [isRecruiterMode, mounted]);
 
   const toggleRecruiterMode = () => {
-    setIsRecruiterMode((prev) => {
-      const next = !prev;
-      localStorage.setItem('tsakane_recruiter_mode', String(next));
-      if (next) {
-        document.documentElement.classList.add('theme-recruiter');
-        document.body.classList.add('theme-recruiter');
-      } else {
-        document.documentElement.classList.remove('theme-recruiter');
-        document.body.classList.remove('theme-recruiter');
-      }
-      return next;
-    });
+    const next = !isRecruiterMode;
+    localStorage.setItem('tsakane_recruiter_mode', String(next));
+    window.dispatchEvent(new Event('tsakane-theme-change'));
+  };
+
+  const toggleSwarm = () => {
+    const next = !isSwarmEnabled;
+    localStorage.setItem('tsakane_swarm_enabled', String(next));
+    window.dispatchEvent(new Event('tsakane-theme-change'));
   };
 
   return (
@@ -52,9 +76,17 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         toggleRecruiterMode,
         isCVModalOpen,
         setIsCVModalOpen,
+        isSwarmEnabled: mounted ? isSwarmEnabled : true,
+        toggleSwarm,
       }}
     >
-      <div className={`min-h-screen transition-colors duration-300 ${isRecruiterMode && mounted ? 'theme-recruiter bg-[#f0f4f9] text-slate-900' : 'theme-cyber bg-[#030712] text-slate-100'}`}>
+      <div
+        className={`min-h-screen transition-colors duration-300 ${
+          isRecruiterMode && mounted
+            ? 'theme-recruiter bg-[#f0f4f9] text-slate-900'
+            : `theme-cyber bg-[#050505] text-[#F8FAFC]${isSwarmEnabled && mounted ? ' swarm-active' : ''}`
+        }`}
+      >
         {children}
       </div>
     </ThemeContext.Provider>

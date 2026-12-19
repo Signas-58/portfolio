@@ -15,9 +15,6 @@ import {
   Briefcase,
   Code2,
   FileCheck2,
-  ShieldCheck,
-  CheckCircle2,
-  Award,
   Users
 } from 'lucide-react';
 

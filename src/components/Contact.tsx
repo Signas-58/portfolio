@@ -6,7 +6,6 @@ import { GithubIcon, LinkedinIcon, TelegramIcon } from './Icons';
 import {
   Mail,
   Send,
-  MessageSquare,
   Globe,
   CheckCircle2,
   MapPin,
@@ -25,6 +24,7 @@ export default function Contact() {
     email: '',
     category: 'Recruitment / Graduate Programme',
     message: '',
+    companyWebsite: '',
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -106,24 +106,24 @@ export default function Contact() {
       {/* Section Header */}
       <div className="mb-12">
         <div className="flex items-center gap-2 mb-2">
-          <span className={`w-2 h-2 rounded-full ${isRecruiterMode ? 'bg-blue-600' : 'bg-cyan-400'}`} />
+          <span className={`w-2 h-2 rounded-full ${isRecruiterMode ? 'bg-blue-600' : 'bg-red-500'}`} />
           <span className={`text-xs font-mono uppercase tracking-widest ${
-            isRecruiterMode ? 'text-blue-700 font-bold' : 'text-slate-400'
+            isRecruiterMode ? 'text-blue-700 font-bold' : 'text-red-400'
           }`}>
-            07 // SECURE COMMUNICATION
+            08 // SECURE COMMUNICATION
           </span>
         </div>
         <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${
-          isRecruiterMode ? 'text-slate-900' : 'text-white'
+          isRecruiterMode ? 'text-slate-900' : 'text-[#F8FAFC]'
         }`}>
-          Direct Inquiries & Hiring
+          Let&apos;s Architect Something Extraordinary.
         </h2>
         <p
           className={`mt-2 text-sm sm:text-base max-w-2xl ${
-            isRecruiterMode ? 'text-slate-700' : 'text-slate-400'
+            isRecruiterMode ? 'text-slate-700' : 'text-zinc-400'
           }`}
         >
-          Open to ICT Graduate Trainee positions, Systems Support, Data & BI Analysis, and AI integration engineering roles.
+          Open to ICT Graduate Trainee positions, Systems Support, Data &amp; BI Analysis, and AI integration engineering roles.
         </p>
       </div>
 
@@ -131,16 +131,17 @@ export default function Contact() {
         {/* Contact Information & Channels */}
         <div className="lg:col-span-5 space-y-6">
           <div
-            className={`p-6 sm:p-8 rounded-2xl border backdrop-blur-xl space-y-6 ${
+            data-agent-target="contact-channels"
+            className={`p-6 sm:p-8 rounded-2xl border space-y-6 ${
               isRecruiterMode
                 ? 'bg-white/90 border-blue-200/70 text-slate-800 shadow-sm'
-                : 'bg-[#060c19]/70 border-cyan-500/20 text-slate-300'
+                : 'bg-[#0A0A0A] border-white/10 text-zinc-300'
             }`}
           >
             <h3 className={`text-lg font-bold ${isRecruiterMode ? 'text-slate-900' : 'text-white'}`}>
               Direct Contact Channels
             </h3>
-            <p className={`text-xs sm:text-sm leading-relaxed ${isRecruiterMode ? 'text-slate-600' : 'text-slate-400'}`}>
+            <p className={`text-xs sm:text-sm leading-relaxed ${isRecruiterMode ? 'text-slate-600' : 'text-zinc-400'}`}>
               Whether you are evaluating candidates for IT graduate programmes, banking operations, systems engineering, or technical collaboration, feel free to reach out directly.
             </p>
 
@@ -156,26 +157,26 @@ export default function Contact() {
                     className={`p-3 rounded-xl border flex items-center gap-3 transition-colors ${
                       isRecruiterMode
                         ? 'bg-blue-50/50 border-blue-200/80 hover:bg-blue-50 hover:border-blue-400'
-                        : 'bg-slate-900/50 border-cyan-500/15 hover:border-cyan-400/50 hover:bg-slate-900'
+                        : 'bg-[#050505] border-white/10 hover:border-red-500/50'
                     }`}
                   >
                     <div
                       className={`p-2 rounded-lg ${
                         isRecruiterMode
                           ? 'bg-blue-100 text-blue-700'
-                          : 'bg-cyan-950 border border-cyan-500/30 text-cyan-400'
+                          : 'bg-red-500/10 border border-red-500/25 text-red-400'
                       }`}
                     >
                       <Icon className="w-4 h-4" />
                     </div>
                     <div>
                       <p className={`text-[10px] font-mono uppercase tracking-wider ${
-                        isRecruiterMode ? 'text-blue-700 font-bold' : 'text-slate-400'
+                        isRecruiterMode ? 'text-blue-700 font-bold' : 'text-zinc-500'
                       }`}>
                         {m.label}
                       </p>
                       <p className={`text-xs font-mono font-medium ${
-                        isRecruiterMode ? 'text-slate-900 font-bold' : 'text-slate-200'
+                        isRecruiterMode ? 'text-slate-900 font-bold' : 'text-zinc-100'
                       }`}>
                         {m.value}
                       </p>
@@ -186,26 +187,27 @@ export default function Contact() {
             </div>
 
             <div className={`pt-4 border-t flex items-center justify-between text-xs font-mono ${
-              isRecruiterMode ? 'border-blue-100 text-slate-600' : 'border-slate-800 text-slate-400'
+              isRecruiterMode ? 'border-blue-100 text-slate-600' : 'border-white/10 text-zinc-400'
             }`}>
               <span className="flex items-center gap-1.5">
-                <Globe className={`w-3.5 h-3.5 ${isRecruiterMode ? 'text-blue-600' : 'text-cyan-400'}`} />
+                <Globe className={`w-3.5 h-3.5 ${isRecruiterMode ? 'text-blue-600' : 'text-red-400'}`} />
                 <span className={isRecruiterMode ? 'text-slate-800 font-medium' : ''}>tsakane.co.zw</span>
               </span>
               <span className="flex items-center gap-1.5">
-                <Clock className={`w-3.5 h-3.5 ${isRecruiterMode ? 'text-blue-600' : 'text-cyan-400'}`} />
+                <Clock className={`w-3.5 h-3.5 ${isRecruiterMode ? 'text-blue-600' : 'text-red-400'}`} />
                 <span className={isRecruiterMode ? 'text-slate-800 font-medium' : ''}>Fast Response Time</span>
               </span>
             </div>
           </div>
         </div>
 
-        {/* Contact Form */}
+        {/* Contact Form (Protected from SwarmCursors disturbance) */}
         <div
-          className={`lg:col-span-7 p-6 sm:p-8 rounded-2xl border backdrop-blur-xl ${
+          data-swarm-exclude="true"
+          className={`lg:col-span-7 p-6 sm:p-8 rounded-2xl border ${
             isRecruiterMode
               ? 'bg-white/90 border-blue-200/70 text-slate-800 shadow-sm'
-              : 'bg-[#060c19]/70 border-cyan-500/20 text-slate-200'
+              : 'bg-[#0A0A0A] border-white/10 text-zinc-200'
           }`}
         >
           {submitted ? (
@@ -214,9 +216,9 @@ export default function Contact() {
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <h3 className={`text-xl font-bold ${isRecruiterMode ? 'text-slate-900' : 'text-white'}`}>
-                Transmission Received & Delivered
+                Transmission Received &amp; Delivered
               </h3>
-              <p className={`text-xs sm:text-sm max-w-md mx-auto ${isRecruiterMode ? 'text-slate-700' : 'text-slate-300'}`}>
+              <p className={`text-xs sm:text-sm max-w-md mx-auto ${isRecruiterMode ? 'text-slate-700' : 'text-zinc-300'}`}>
                 Thank you, <strong>{formState.name || 'there'}</strong>. Your inquiry has been dispatched directly to Tsakane&apos;s personal inbox (<code>tsakane.1578@gmail.com</code>). Expect a response shortly at <strong>{formState.email}</strong>.
               </p>
               <button
@@ -228,12 +230,13 @@ export default function Contact() {
                     email: '',
                     category: 'Recruitment / Graduate Programme',
                     message: '',
+                    companyWebsite: '',
                   });
                 }}
                 className={`mt-4 px-6 py-2.5 rounded-lg text-xs font-mono transition-colors border ${
                   isRecruiterMode
                     ? 'bg-blue-50 border-blue-300 text-blue-700 hover:bg-blue-100 font-semibold'
-                    : 'border-cyan-500/40 text-cyan-300 hover:bg-cyan-950/40'
+                    : 'border-red-500/40 text-red-400 hover:bg-red-500/10'
                 }`}
               >
                 Send Another Inquiry
@@ -241,17 +244,32 @@ export default function Contact() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Hidden honeypot input to trap automated spam bots */}
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="companyWebsite">Company Website</label>
+                <input
+                  id="companyWebsite"
+                  name="companyWebsite"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formState.companyWebsite}
+                  onChange={(e) =>
+                    setFormState({ ...formState, companyWebsite: e.target.value })
+                  }
+                />
+              </div>
               <h3 className={`text-lg font-bold mb-1 ${isRecruiterMode ? 'text-slate-900' : 'text-white'}`}>
                 Dispatch an Inquiry
               </h3>
-              <p className={`text-xs mb-4 ${isRecruiterMode ? 'text-slate-600' : 'text-slate-400'}`}>
+              <p className={`text-xs mb-4 ${isRecruiterMode ? 'text-slate-600' : 'text-zinc-400'}`}>
                 Recruiters and hiring managers can reach out directly using the form below.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className={`block text-xs font-mono uppercase tracking-wider mb-1.5 ${
-                    isRecruiterMode ? 'text-slate-800 font-bold' : 'text-slate-400'
+                    isRecruiterMode ? 'text-slate-800 font-bold' : 'text-zinc-400'
                   }`}>
                     Your Name / Organization
                   </label>
@@ -266,14 +284,14 @@ export default function Contact() {
                     className={`w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono border focus:outline-none transition-colors ${
                       isRecruiterMode
                         ? 'bg-slate-50 border-slate-300 focus:border-blue-600 text-slate-900 placeholder:text-slate-500'
-                        : 'bg-slate-900/80 border-cyan-500/20 focus:border-cyan-400 text-slate-200 placeholder:text-slate-500'
+                        : 'bg-[#050505] border-white/15 focus:border-red-500 text-zinc-100 placeholder:text-zinc-500'
                     }`}
                   />
                 </div>
 
                 <div>
                   <label className={`block text-xs font-mono uppercase tracking-wider mb-1.5 ${
-                    isRecruiterMode ? 'text-slate-800 font-bold' : 'text-slate-400'
+                    isRecruiterMode ? 'text-slate-800 font-bold' : 'text-zinc-400'
                   }`}>
                     Email Address
                   </label>
@@ -288,7 +306,7 @@ export default function Contact() {
                     className={`w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono border focus:outline-none transition-colors ${
                       isRecruiterMode
                         ? 'bg-slate-50 border-slate-300 focus:border-blue-600 text-slate-900 placeholder:text-slate-500'
-                        : 'bg-slate-900/80 border-cyan-500/20 focus:border-cyan-400 text-slate-200 placeholder:text-slate-500'
+                        : 'bg-[#050505] border-white/15 focus:border-red-500 text-zinc-100 placeholder:text-zinc-500'
                     }`}
                   />
                 </div>
@@ -296,7 +314,7 @@ export default function Contact() {
 
               <div>
                 <label className={`block text-xs font-mono uppercase tracking-wider mb-1.5 ${
-                  isRecruiterMode ? 'text-slate-800 font-bold' : 'text-slate-400'
+                  isRecruiterMode ? 'text-slate-800 font-bold' : 'text-zinc-400'
                 }`}>
                   Inquiry Category
                 </label>
@@ -308,7 +326,7 @@ export default function Contact() {
                   className={`w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono border focus:outline-none transition-colors ${
                     isRecruiterMode
                       ? 'bg-slate-50 border-slate-300 focus:border-blue-600 text-slate-900'
-                      : 'bg-slate-900/80 border-cyan-500/20 focus:border-cyan-400 text-slate-200'
+                      : 'bg-[#050505] border-white/15 focus:border-red-500 text-zinc-100'
                   }`}
                 >
                   <option value="Recruitment / Graduate Programme">
@@ -321,7 +339,7 @@ export default function Contact() {
                     Data Analytics / BI Role
                   </option>
                   <option value="AI Integration & Project Collaboration">
-                    AI Integration & Project Collaboration
+                    AI Integration &amp; Project Collaboration
                   </option>
                   <option value="General Professional Inquiry">
                     General Professional Inquiry
@@ -331,7 +349,7 @@ export default function Contact() {
 
               <div>
                 <label className={`block text-xs font-mono uppercase tracking-wider mb-1.5 ${
-                  isRecruiterMode ? 'text-slate-800 font-bold' : 'text-slate-400'
+                  isRecruiterMode ? 'text-slate-800 font-bold' : 'text-zinc-400'
                 }`}>
                   Message Details
                 </label>
@@ -346,7 +364,7 @@ export default function Contact() {
                   className={`w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono border focus:outline-none transition-colors ${
                     isRecruiterMode
                       ? 'bg-slate-50 border-slate-300 focus:border-blue-600 text-slate-900 placeholder:text-slate-500'
-                      : 'bg-slate-900/80 border-cyan-500/20 focus:border-cyan-400 text-slate-200 placeholder:text-slate-500'
+                      : 'bg-[#050505] border-white/15 focus:border-red-500 text-zinc-100 placeholder:text-zinc-500'
                   }`}
                 />
               </div>

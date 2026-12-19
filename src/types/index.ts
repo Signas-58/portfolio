@@ -1,3 +1,13 @@
+export interface ArchitectureLayer {
+  id: string;
+  layerCode: string;
+  title: string;
+  summary: string;
+  components: string[];
+  tradeOff: string;
+  latencyOrMetric: string;
+}
+
 export interface Project {
   id: string;
   title: string;
