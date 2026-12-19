@@ -280,7 +280,7 @@ export default function Contact() {
                     onChange={(e) =>
                       setFormState({ ...formState, name: e.target.value })
                     }
-                    placeholder="e.g. Jane Doe (Tech Talent Lead)"
+                    placeholder="e.g. Tatenda Moyo (Tech Talent Lead)"
                     className={`w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono border focus:outline-none transition-colors ${
                       isRecruiterMode
                         ? 'bg-slate-50 border-slate-300 focus:border-blue-600 text-slate-900 placeholder:text-slate-500'

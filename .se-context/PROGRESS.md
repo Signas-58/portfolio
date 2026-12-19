@@ -4,6 +4,7 @@
 > **Managed by:** Roberta SE Toolkit
 
 ## Completed
+- [x] (2026-12-19) Released v0.2.2: Update Contact inquiry placeholder name from Jane Doe to Tatenda Moyo
 - [x] (2026-12-19) Released v0.2.1: Refine SwarmCursors staged Blank->Blur->Type reveal, Inquiry exclusion, Agents toggle, and mouse-anchored orbital swirl
 - [x] (2026-12-19) Released v0.2.0: Dark editorial systems-architect redesign, Flagship Layer 0-3 showcase, Systems Matrix, SwarmCursors, and hardened Brevo contact API & security headers
 - [x] (2026-12-18) Initialized `.se-context/` living documentation via Roberta.

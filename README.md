@@ -1,6 +1,6 @@
 # TSakaneOS — Personal Developer & Information Systems Portfolio
 
-**Version:** `v0.2.1`
+**Version:** `v0.2.2`
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-blue?logo=react)](https://react.dev/)
@@ -90,5 +90,7 @@ npm run start
 ## Changelog
 
 
+
+- **v0.2.2** (2026-12-19): Update Contact inquiry placeholder name from Jane Doe to Tatenda Moyo
 - **v0.2.1** (2026-12-19): Refine SwarmCursors staged Blank->Blur->Type reveal, Inquiry exclusion, Agents toggle, and mouse-anchored orbital swirl
 - **v0.2.0** (2026-12-19): Dark editorial systems-architect redesign, Flagship Layer 0-3 showcase, Systems Matrix, SwarmCursors, and hardened Brevo contact API & security headers
