@@ -1,9 +1,11 @@
 # TsakaneOS Portfolio — Progress & Technical Debt (`PROGRESS.md`)
 
-> **Last Updated:** 2026-12-19
+> **Last Updated:** 2026-12-20
 > **Managed by:** Roberta SE Toolkit
 
 ## Completed
+- [x] (2026-12-20) Released v0.3.0: Part D-E: added /api/health liveness endpoint, 8s timeout on GithubDashboard fetch, Node smoke tests, AST architecture diagram, live desktop/mobile Blueprint sketches, and standalone HTML/PDF User Manual.
+- [x] (2026-12-20) Part D complete: added GET /api/health, explicit 8s timeout + cleanup in GithubDashboard.tsx, and tests/smoke.test.mjs (4/4 passing; Tier 2 audit 100/100 PASS).
 - [x] (2026-12-19) Released v0.2.2: Update Contact inquiry placeholder name from Jane Doe to Tatenda Moyo
 - [x] (2026-12-19) Released v0.2.1: Refine SwarmCursors staged Blank->Blur->Type reveal, Inquiry exclusion, Agents toggle, and mouse-anchored orbital swirl
 - [x] (2026-12-19) Released v0.2.0: Dark editorial systems-architect redesign, Flagship Layer 0-3 showcase, Systems Matrix, SwarmCursors, and hardened Brevo contact API & security headers

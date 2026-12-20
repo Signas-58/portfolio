@@ -25,6 +25,7 @@ export default function GithubDashboard() {
 
   useEffect(() => {
     const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
     async function fetchGithub() {
       try {
         const res = await fetch('https://api.github.com/users/Signas-58', {
@@ -37,10 +38,15 @@ export default function GithubDashboard() {
       } catch (err) {
         if (err instanceof Error && err.name === 'AbortError') return;
         console.error('GitHub API error:', err);
+      } finally {
+        clearTimeout(timeoutId);
       }
     }
     fetchGithub();
-    return () => controller.abort();
+    return () => {
+      clearTimeout(timeoutId);
+      controller.abort();
+    };
   }, []);
 
   const featuredRepos = [

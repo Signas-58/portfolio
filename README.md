@@ -1,6 +1,6 @@
 # TSakaneOS — Personal Developer & Information Systems Portfolio
 
-**Version:** `v0.2.2`
+**Version:** `v0.3.0`
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-blue?logo=react)](https://react.dev/)
@@ -44,6 +44,14 @@
 - **Motion:** [Framer Motion](https://www.framer.com/motion/)
 - **Icons:** [Lucide React](https://lucide.dev/) + Custom Vector SVGs
 - **Deployment Target:** [Vercel](https://vercel.com/) / `tsakane.co.zw`
+
+---
+
+## 📘 Blueprint Documentation & Health
+
+- **Illustrated User Manual:** [docs/USER_MANUAL.md](docs/USER_MANUAL.md) · [Architecture Map](docs/diagrams/architecture.svg)
+- **Health Endpoint:** `GET /api/health` (`Cache-Control: no-store`)
+- **Smoke Tests:** `npm run test` (`node --test tests/smoke.test.mjs`)
 
 ---
 
@@ -91,6 +99,8 @@ npm run start
 
 
 
+
+- **v0.3.0** (2026-12-20): Part D-E: added /api/health liveness endpoint, 8s timeout on GithubDashboard fetch, Node smoke tests, AST architecture diagram, live desktop/mobile Blueprint sketches, and standalone HTML/PDF User Manual.
 - **v0.2.2** (2026-12-19): Update Contact inquiry placeholder name from Jane Doe to Tatenda Moyo
 - **v0.2.1** (2026-12-19): Refine SwarmCursors staged Blank->Blur->Type reveal, Inquiry exclusion, Agents toggle, and mouse-anchored orbital swirl
 - **v0.2.0** (2026-12-19): Dark editorial systems-architect redesign, Flagship Layer 0-3 showcase, Systems Matrix, SwarmCursors, and hardened Brevo contact API & security headers
