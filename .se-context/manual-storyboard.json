@@ -1,0 +1,105 @@
+{
+  "project": "portfolio",
+  "base_url": "http://127.0.0.1:3199",
+  "start_command": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Workspace\\portfolio\\node_modules\\next\\dist\\bin\\next\" start -p 3199 -H 127.0.0.1",
+  "mock_routes": [
+    {
+      "url_pattern": "**/api/contact",
+      "method": "POST",
+      "status": 200,
+      "body": { "success": true, "mocked": true }
+    }
+  ],
+  "flows": [
+    {
+      "name": "Hero, Dual-Theme & CV Modal",
+      "viewport": "desktop",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "/",
+          "caption": "Open TSakaneOS Dark Editorial landing view",
+          "highlight": ["h1", "button[title='Toggle Recruiter View / Light Mode']"]
+        },
+        {
+          "action": "click",
+          "target": "button[title='Toggle Recruiter View / Light Mode']",
+          "caption": "Switch to high-contrast Recruiter View / Light Mode",
+          "highlight": "header"
+        },
+        {
+          "action": "click",
+          "target": "button:has-text('View CV')",
+          "caption": "Open interactive CV preview modal",
+          "highlight": "button:has-text('View CV')"
+        }
+      ]
+    },
+    {
+      "name": "Mocked Contact Dispatch Flow",
+      "viewport": "desktop",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "/#contact",
+          "caption": "Navigate to Secure Communication panel",
+          "highlight": "#contact form"
+        },
+        {
+          "action": "fill",
+          "target": "#contact input[placeholder*='Tatenda']",
+          "value": "Tatenda Moyo",
+          "caption": "Fill recruiter name and contact fields"
+        },
+        {
+          "action": "fill",
+          "target": "#contact input[type='email']",
+          "value": "tatenda@example.com",
+          "caption": "Enter sender email address"
+        },
+        {
+          "action": "fill",
+          "target": "#contact textarea",
+          "value": "Interested in discussing an ICT Systems Engineering role.",
+          "caption": "Enter inquiry message",
+          "highlight": "#contact button[type='submit']"
+        },
+        {
+          "action": "click",
+          "target": "#contact button[type='submit']",
+          "caption": "Submit inquiry (intercepted via mock_routes — zero Brevo emails sent)"
+        },
+        {
+          "action": "wait",
+          "target": "text=Transmission Received",
+          "caption": "Verify confirmation banner state",
+          "highlight": "#contact"
+        }
+      ]
+    },
+    {
+      "name": "Mobile Responsive & Smoke Suite",
+      "viewport": "mobile",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "/",
+          "caption": "Verify true 390x844 mobile layout via Playwright",
+          "highlight": "button[aria-label='Toggle menu']"
+        },
+        {
+          "action": "click",
+          "target": "button[aria-label='Toggle menu']",
+          "caption": "Open mobile navigation drawer",
+          "highlight": "header"
+        },
+        {
+          "action": "cli_run",
+          "target": "\"C:\\Program Files\\nodejs\\node.exe\" --test tests/smoke.test.mjs",
+          "caption": "Run zero-dependency Node smoke test suite",
+          "highlight_label": "4/4 SMOKE TESTS PASS"
+        }
+      ]
+    }
+  ]
+}

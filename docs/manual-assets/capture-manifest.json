@@ -1,0 +1,235 @@
+{
+  "project": "portfolio",
+  "generated_on": "2026-12-22",
+  "total_steps": 12,
+  "steps": [
+    {
+      "step": 1,
+      "flow": "Hero, Dual-Theme & CV Modal",
+      "action": "goto",
+      "caption": "Open TSakaneOS Dark Editorial landing view",
+      "viewport": "1440x900",
+      "raw_image": "docs/manual-assets/raw/step-01.png",
+      "sketch_image": "docs/manual-assets/step-01.png",
+      "callouts": [
+        {
+          "number": 1,
+          "label": "h1",
+          "x": 80,
+          "y": 334.5,
+          "w": 726.65625,
+          "h": 73.4375,
+          "units": "css",
+          "device_scale_factor": 1.0
+        },
+        {
+          "number": 2,
+          "label": "button[title='Toggle Recruiter View / Light Mode']",
+          "x": 991.671875,
+          "y": 25,
+          "w": 230.140625,
+          "h": 30,
+          "units": "css",
+          "device_scale_factor": 1.0
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "flow": "Hero, Dual-Theme & CV Modal",
+      "action": "click",
+      "caption": "Switch to high-contrast Recruiter View / Light Mode",
+      "viewport": "1440x900",
+      "raw_image": "docs/manual-assets/raw/step-02.png",
+      "sketch_image": "docs/manual-assets/step-02.png",
+      "callouts": [
+        {
+          "number": 1,
+          "label": "Switch to high-contrast Recruiter View / Light Mode",
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 81,
+          "units": "css",
+          "device_scale_factor": 1.0
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "flow": "Hero, Dual-Theme & CV Modal",
+      "action": "click",
+      "caption": "Open interactive CV preview modal",
+      "viewport": "1440x900",
+      "raw_image": "docs/manual-assets/raw/step-03.png",
+      "sketch_image": "docs/manual-assets/step-03.png",
+      "callouts": [
+        {
+          "number": 1,
+          "label": "Open interactive CV preview modal",
+          "x": 1233.8125,
+          "y": 26,
+          "w": 94.1875,
+          "h": 28,
+          "units": "css",
+          "device_scale_factor": 1.0
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "flow": "Mocked Contact Dispatch Flow",
+      "action": "goto",
+      "caption": "Navigate to Secure Communication panel",
+      "viewport": "1440x900",
+      "raw_image": "docs/manual-assets/raw/step-04.png",
+      "sketch_image": "docs/manual-assets/step-04.png",
+      "callouts": [
+        {
+          "number": 1,
+          "label": "Navigate to Secure Communication panel",
+          "x": 665,
+          "y": 360.609375,
+          "w": 630,
+          "h": 412,
+          "units": "css",
+          "device_scale_factor": 1.0
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "flow": "Mocked Contact Dispatch Flow",
+      "action": "fill",
+      "caption": "Fill recruiter name and contact fields",
+      "viewport": "1440x900",
+      "raw_image": "docs/manual-assets/raw/step-05.png",
+      "sketch_image": "docs/manual-assets/step-05.png",
+      "callouts": []
+    },
+    {
+      "step": 6,
+      "flow": "Mocked Contact Dispatch Flow",
+      "action": "fill",
+      "caption": "Enter sender email address",
+      "viewport": "1440x900",
+      "raw_image": "docs/manual-assets/raw/step-06.png",
+      "sketch_image": "docs/manual-assets/step-06.png",
+      "callouts": []
+    },
+    {
+      "step": 7,
+      "flow": "Mocked Contact Dispatch Flow",
+      "action": "fill",
+      "caption": "Enter inquiry message",
+      "viewport": "1440x900",
+      "raw_image": "docs/manual-assets/raw/step-07.png",
+      "sketch_image": "docs/manual-assets/step-07.png",
+      "callouts": [
+        {
+          "number": 1,
+          "label": "Enter inquiry message",
+          "x": 665,
+          "y": 730.609375,
+          "w": 630,
+          "h": 42,
+          "units": "css",
+          "device_scale_factor": 1.0
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "flow": "Mocked Contact Dispatch Flow",
+      "action": "click",
+      "caption": "Submit inquiry (intercepted via mock_routes \u2014 zero Brevo emails sent)",
+      "viewport": "1440x900",
+      "raw_image": "docs/manual-assets/raw/step-08.png",
+      "sketch_image": "docs/manual-assets/step-08.png",
+      "callouts": []
+    },
+    {
+      "step": 9,
+      "flow": "Mocked Contact Dispatch Flow",
+      "action": "wait",
+      "caption": "Verify confirmation banner state",
+      "viewport": "1440x900",
+      "raw_image": "docs/manual-assets/raw/step-09.png",
+      "sketch_image": "docs/manual-assets/step-09.png",
+      "callouts": [
+        {
+          "number": 1,
+          "label": "Verify confirmation banner state",
+          "x": 80,
+          "y": 79.609375,
+          "w": 1280,
+          "h": 1043.25,
+          "units": "css",
+          "device_scale_factor": 1.0
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "flow": "Mobile Responsive & Smoke Suite",
+      "action": "goto",
+      "caption": "Verify true 390x844 mobile layout via Playwright",
+      "viewport": "390x844",
+      "raw_image": "docs/manual-assets/raw/step-10.png",
+      "sketch_image": "docs/manual-assets/step-10.png",
+      "callouts": [
+        {
+          "number": 1,
+          "label": "Verify true 390x844 mobile layout via Playwright",
+          "x": 336,
+          "y": 13,
+          "w": 38,
+          "h": 38,
+          "units": "css",
+          "device_scale_factor": 1.0
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "flow": "Mobile Responsive & Smoke Suite",
+      "action": "click",
+      "caption": "Open mobile navigation drawer",
+      "viewport": "390x844",
+      "raw_image": "docs/manual-assets/raw/step-11.png",
+      "sketch_image": "docs/manual-assets/step-11.png",
+      "callouts": [
+        {
+          "number": 1,
+          "label": "Open mobile navigation drawer",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 469,
+          "units": "css",
+          "device_scale_factor": 1.0
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "flow": "Mobile Responsive & Smoke Suite",
+      "action": "cli_run",
+      "caption": "Run zero-dependency Node smoke test suite",
+      "viewport": "terminal",
+      "raw_image": "docs/manual-assets/raw/step-12.png",
+      "sketch_image": "docs/manual-assets/step-12.png",
+      "callouts": [
+        {
+          "number": 1,
+          "label": "4/4 SMOKE TESTS PASS",
+          "x": 0.02,
+          "y": 0.08,
+          "w": 0.94,
+          "h": 0.84,
+          "units": "norm"
+        }
+      ]
+    }
+  ]
+}

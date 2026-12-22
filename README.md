@@ -1,6 +1,6 @@
 # TSakaneOS — Personal Developer & Information Systems Portfolio
 
-**Version:** `v0.3.0`
+**Version:** `v0.3.1`
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-blue?logo=react)](https://react.dev/)
@@ -100,6 +100,8 @@ npm run start
 
 
 
+
+- **v0.3.1** (2026-12-22): Part F: interactive Playwright storyboard (.se-context/manual-storyboard.json with mocked /api/contact), Rough.js CAD Title Block PDF manual, and cross-agent sync-rules (.windsurfrules, CODEX.md).
 - **v0.3.0** (2026-12-20): Part D-E: added /api/health liveness endpoint, 8s timeout on GithubDashboard fetch, Node smoke tests, AST architecture diagram, live desktop/mobile Blueprint sketches, and standalone HTML/PDF User Manual.
 - **v0.2.2** (2026-12-19): Update Contact inquiry placeholder name from Jane Doe to Tatenda Moyo
 - **v0.2.1** (2026-12-19): Refine SwarmCursors staged Blank->Blur->Type reveal, Inquiry exclusion, Agents toggle, and mouse-anchored orbital swirl

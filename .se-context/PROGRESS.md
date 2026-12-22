@@ -1,9 +1,10 @@
 # TsakaneOS Portfolio — Progress & Technical Debt (`PROGRESS.md`)
 
-> **Last Updated:** 2026-12-20
+> **Last Updated:** 2026-12-22
 > **Managed by:** Roberta SE Toolkit
 
 ## Completed
+- [x] (2026-12-22) Released v0.3.1: Part F: interactive Playwright storyboard (.se-context/manual-storyboard.json with mocked /api/contact), Rough.js CAD Title Block PDF manual, and cross-agent sync-rules (.windsurfrules, CODEX.md).
 - [x] (2026-12-20) Released v0.3.0: Part D-E: added /api/health liveness endpoint, 8s timeout on GithubDashboard fetch, Node smoke tests, AST architecture diagram, live desktop/mobile Blueprint sketches, and standalone HTML/PDF User Manual.
 - [x] (2026-12-20) Part D complete: added GET /api/health, explicit 8s timeout + cleanup in GithubDashboard.tsx, and tests/smoke.test.mjs (4/4 passing; Tier 2 audit 100/100 PASS).
 - [x] (2026-12-19) Released v0.2.2: Update Contact inquiry placeholder name from Jane Doe to Tatenda Moyo

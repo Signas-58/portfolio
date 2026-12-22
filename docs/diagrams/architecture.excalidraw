@@ -813,7 +813,7 @@
       "isDeleted": false
     },
     {
-      "id": "ext_host_api_brevo_com",
+      "id": "ext_framer_motion",
       "type": "rectangle",
       "x": 918,
       "y": 843,
@@ -836,7 +836,7 @@
       "isDeleted": false
     },
     {
-      "id": "ext_host_api_brevo_com_label",
+      "id": "ext_framer_motion_label",
       "type": "text",
       "x": 930,
       "y": 865,
@@ -850,19 +850,19 @@
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
-      "text": "api.brevo.com\nExternal API",
+      "text": "framer-motion\nExternal Pkg",
       "fontSize": 15,
       "fontFamily": 3,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "ext_host_api_brevo_com",
+      "containerId": "ext_framer_motion",
       "seed": 1068,
       "version": 1,
       "versionNonce": 1069,
       "isDeleted": false
     },
     {
-      "id": "ext_framer_motion",
+      "id": "ext_host_api_brevo_com",
       "type": "rectangle",
       "x": 1194,
       "y": 843,
@@ -885,7 +885,7 @@
       "isDeleted": false
     },
     {
-      "id": "ext_framer_motion_label",
+      "id": "ext_host_api_brevo_com_label",
       "type": "text",
       "x": 1206,
       "y": 865,
@@ -899,12 +899,12 @@
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
-      "text": "framer-motion\nExternal Pkg",
+      "text": "api.brevo.com\nExternal API",
       "fontSize": 15,
       "fontFamily": 3,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "ext_framer_motion",
+      "containerId": "ext_host_api_brevo_com",
       "seed": 1072,
       "version": 1,
       "versionNonce": 1073,
@@ -955,7 +955,7 @@
       "type": "arrow",
       "x": 622,
       "y": 741,
-      "width": 414,
+      "width": 690,
       "height": 96,
       "angle": 0,
       "strokeColor": "#70C4E8",
@@ -975,11 +975,11 @@
           48
         ],
         [
-          414,
+          690,
           48
         ],
         [
-          414,
+          690,
           96
         ]
       ],
@@ -1911,7 +1911,7 @@
       "type": "arrow",
       "x": 760,
       "y": 407,
-      "width": 552,
+      "width": 276,
       "height": 430,
       "angle": 0,
       "strokeColor": "#70C4E8",
@@ -1931,11 +1931,11 @@
           215
         ],
         [
-          552,
+          276,
           215
         ],
         [
-          552,
+          276,
           430
         ]
       ],

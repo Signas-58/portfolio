@@ -1,73 +1,78 @@
-# TSakaneOS Portfolio — User Manual
+# portfolio — User Manual
 
-> **Version:** `v0.3.0`  
-> **Generated:** 2026-12-20  
-> **Visual Style:** Roberta Blueprint Scribble-Sketch (`#0B192C` Navy + `#00F3FF` Cyan Ink)
+> **Version:** `v0.3.1` | **Tier:** `Tier 1` | **Synced:** 2026-12-22  
+> **Visual Standard:** Roberta Sketchy Blueprint Engine
 
-## 1. Overview
-**TSakaneOS** (`tsakane.co.zw`) is the interactive personal developer and Information Systems engineering portfolio of **Stanford Tsakane Sithole**. Built with Next.js 16 (App Router + Turbopack), React 19, TypeScript, Tailwind CSS v4, and Framer Motion, it pairs a **Dark Editorial Systems-Architect** default canvas with an instant **Recruiter View / Light Mode** toggle.
-
----
+## 1. System Overview
+Personal engineering portfolio (`tsakane.co.zw`) for **Stanford Tsakane Sithole** (BCom Honours in Information Systems, Midlands State University; Digital Banking & Merchant Services experience at Metbank). Serves technical recruiters, engineering leads, and collaborators with two cohesive modes:
 
 ## 2. System Architecture Map
 
-![TSakaneOS System Connector Map](diagrams/architecture.svg)
+![portfolio System Connector Map](diagrams/architecture.svg)
 
 *Editable Excalidraw source:* [docs/diagrams/architecture.excalidraw](diagrams/architecture.excalidraw)
 
----
+## 3. Illustrated User Flows
 
-## 3. Feature & UI Walkthroughs
+### Hero, Dual-Theme & CV Modal
+**Step 01 (`goto` · `1440x900`):** Open TSakaneOS Dark Editorial landing view
 
-### 3.1 Hero, Dual-Theme Switch & Navigation (Desktop `1440x900`)
-![TSakaneOS Desktop Blueprint Sketch](sketches/desktop/01-home-sketch.png)
+![Step 01: Open TSakaneOS Dark Editorial landing view](manual-assets/step-01.png)
 
-- **Dual-Theme Switch (`ThemeContext`):** Toggle between **Dark Editorial (`#050505` / `#EF4444`)** and **Recruiter View (`#f0f4f9` / `#2563EB`)** from the top navigation bar; selection persists across reloads via `localStorage.tsakane_recruiter_mode`.
-- **SwarmCursors Overlay (`Agents: ON/OFF`):** Interactive 60fps cursor swarm that docks onto `[data-agent-target]` elements and orbits when idle; automatically disables in Recruiter Mode, mobile viewports, and `prefers-reduced-motion`.
-- **CV Preview Modal (`CVModal.tsx`):** Opens `public/Tsakane_Sithole_CV.pdf` inline with print and direct download support.
+**Step 02 (`click` · `1440x900`):** Switch to high-contrast Recruiter View / Light Mode
 
-### 3.2 Responsive Mobile Capture (`390x844`)
-![TSakaneOS Mobile Blueprint Sketch](sketches/mobile/01-home-sketch.png)
+![Step 02: Switch to high-contrast Recruiter View / Light Mode](manual-assets/step-02.png)
 
-### 3.3 Core Modules & API Endpoints
-| Endpoint / Module | Purpose | Guardrails |
-| :--- | :--- | :--- |
-| `POST /api/contact` | Transactional inquiry dispatch via Brevo HTTP API | Field length & email validation (`400`), silent honeypot, per-IP rate limit (`429` + `Retry-After`), HTML escaping, `8s` `AbortController` timeout (`504`) |
-| `GET /api/health` | Service liveness endpoint for uptime monitors | Returns `{ ok: true, service, status }` (`200`) with `Cache-Control: no-store` and zero leaked env metadata |
-| `AILab.tsx` | Simulated F.R.I.D.A.Y. terminal Q&A sandbox | Guided Q&A, 10 alternating jokes, 6-query session lockout |
-| `GithubDashboard.tsx` | Live `@Signas-58` telemetry from GitHub Users API | Client fetch with `8s` `AbortController` timeout + fallback state |
+**Step 03 (`click` · `1440x900`):** Open interactive CV preview modal
 
----
+![Step 03: Open interactive CV preview modal](manual-assets/step-03.png)
+
+### Mocked Contact Dispatch Flow
+**Step 04 (`goto` · `1440x900`):** Navigate to Secure Communication panel
+
+![Step 04: Navigate to Secure Communication panel](manual-assets/step-04.png)
+
+**Step 05 (`fill` · `1440x900`):** Fill recruiter name and contact fields
+
+![Step 05: Fill recruiter name and contact fields](manual-assets/step-05.png)
+
+**Step 06 (`fill` · `1440x900`):** Enter sender email address
+
+![Step 06: Enter sender email address](manual-assets/step-06.png)
+
+**Step 07 (`fill` · `1440x900`):** Enter inquiry message
+
+![Step 07: Enter inquiry message](manual-assets/step-07.png)
+
+**Step 08 (`click` · `1440x900`):** Submit inquiry (intercepted via mock_routes — zero Brevo emails sent)
+
+![Step 08: Submit inquiry (intercepted via mock_routes — zero Brevo emails sent)](manual-assets/step-08.png)
+
+**Step 09 (`wait` · `1440x900`):** Verify confirmation banner state
+
+![Step 09: Verify confirmation banner state](manual-assets/step-09.png)
+
+### Mobile Responsive & Smoke Suite
+**Step 10 (`goto` · `390x844`):** Verify true 390x844 mobile layout via Playwright
+
+![Step 10: Verify true 390x844 mobile layout via Playwright](manual-assets/step-10.png)
+
+**Step 11 (`click` · `390x844`):** Open mobile navigation drawer
+
+![Step 11: Open mobile navigation drawer](manual-assets/step-11.png)
+
+**Step 12 (`cli_run` · `terminal`):** Run zero-dependency Node smoke test suite
+
+![Step 12: Run zero-dependency Node smoke test suite](manual-assets/step-12.png)
 
 ## 4. Configuration & Environment
 
-Required and optional environment variables (set in `.env.local` locally or Vercel project settings — **never commit values**):
-
-| Variable | Required | Purpose |
-| :--- | :---: | :--- |
-| `BREVO_API_KEY` | Yes | Server-side Brevo transactional email API key used by `POST /api/contact` |
-| `BREVO_SENDER_EMAIL` | No | Optional verified sender override (defaults to configured portfolio email) |
-
-### Common Commands
-```powershell
-# Development & Production
-npm run dev
-npm run build
-npm run start
-
-# Quality, Typecheck & Smoke Tests
-npm run test
-npx tsc --noEmit
-npm run lint
-```
-
----
+Required / optional environment variables (never commit values):
+- `BREVO_API_KEY`
 
 ## 5. Troubleshooting
 
 | Symptom | Likely Cause | Fix |
 | :--- | :--- | :--- |
-| `POST /api/contact` returns `500 CONFIG_MISSING` | `BREVO_API_KEY` is missing in `.env.local` or Vercel env | Add `BREVO_API_KEY` and restart/redeploy |
-| `POST /api/contact` returns `429 RATE_LIMITED` | More than 5 requests from the same IP within 60 seconds | Wait for the `Retry-After` interval before retrying |
-| `POST /api/contact` returns `504 UPSTREAM_TIMEOUT` | Brevo upstream API exceeded the `8s` request timeout | Retry submission or use the direct `mailto:` fallback |
-| GitHub stats stay on cached defaults | `api.github.com` rate-limited client IP or timed out (`8s`) | Fallback telemetry displays cleanly; reload after a short wait |
+| Storyboard capture skipped | Local app server offline & no `start_command` | Start dev server or pass `--base-url` |
+| PDF missing `--theme` colors | Browser print background disabled | Compile via `roberta_cli.py manual --sync --pdf` |
