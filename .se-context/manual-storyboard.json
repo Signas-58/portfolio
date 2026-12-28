@@ -1,5 +1,6 @@
 {
   "project": "portfolio",
+  "abstract": "TSakaneOS (tsakane.co.zw): dual-theme Next.js engineering portfolio featuring a silent TS launch swarm, Blueprint wireframe reveals, clone-and-rewrite showcase grids, Flagship F.R.I.D.A.Y. L0–L3 architecture, AI Lab sandbox, Recruiter Mode, and hardened Brevo /api/contact dispatch.",
   "base_url": "http://127.0.0.1:3199",
   "start_command": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Workspace\\portfolio\\node_modules\\next\\dist\\bin\\next\" start -p 3199 -H 127.0.0.1",
   "mock_routes": [
@@ -18,8 +19,9 @@
         {
           "action": "goto",
           "target": "/",
-          "caption": "Open TSakaneOS Dark Editorial landing view",
-          "highlight": ["h1", "button[title='Toggle Recruiter View / Light Mode']"]
+          "caption": "Open TSakaneOS Dark Editorial landing view with Replay & Recruiter controls",
+          "highlight": ["h1", "button[aria-label='Replay intro animation']", "button[title='Toggle Recruiter View / Light Mode']"],
+          "featured_in_readme": "hero"
         },
         {
           "action": "click",
@@ -30,8 +32,62 @@
         {
           "action": "click",
           "target": "button:has-text('View CV')",
-          "caption": "Open interactive CV preview modal",
-          "highlight": "button:has-text('View CV')"
+          "caption": "Trigger interactive CV preview modal"
+        },
+        {
+          "action": "wait",
+          "target": "450",
+          "caption": "Verify open CV modal with Download PDF control",
+          "highlight": ".max-w-4xl a[href='/Tsakane_Sithole_CV.pdf'][download]",
+          "highlight_label": "DOWNLOAD CV PDF"
+        }
+      ]
+    },
+    {
+      "name": "Flagship Systems Architecture",
+      "viewport": "desktop",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "/#projects",
+          "caption": "Navigate to Flagship Deployment & Systems Matrix"
+        },
+        {
+          "action": "wait",
+          "target": "500",
+          "caption": "Settle section reveal before switching layer"
+        },
+        {
+          "action": "click",
+          "target": "#tab-layer-1",
+          "caption": "Select Layer L1 (Whisper STT & Hybrid Router)"
+        },
+        {
+          "action": "wait",
+          "target": "350",
+          "caption": "Inspect F.R.I.D.A.Y. Layer L1 architecture breakdown & trade-offs",
+          "highlight": "#panel-layer-1",
+          "highlight_label": "LAYER L1 PANEL",
+          "featured_in_readme": "highlight"
+        }
+      ]
+    },
+    {
+      "name": "My AI Lab — FRIDAY Terminal",
+      "viewport": "desktop",
+      "steps": [
+        {
+          "action": "goto",
+          "target": "/#ai-lab",
+          "caption": "Navigate to My AI Lab — FRIDAY Terminal Sandbox"
+        },
+        {
+          "action": "wait",
+          "target": "500",
+          "caption": "Verify interactive FRIDAY terminal & 6-query session guardrail",
+          "highlight": "#ai-lab input",
+          "highlight_label": "FRIDAY TERMINAL",
+          "featured_in_readme": "highlight"
         }
       ]
     },
@@ -72,8 +128,14 @@
         {
           "action": "wait",
           "target": "text=Transmission Received",
-          "caption": "Verify confirmation banner state",
-          "highlight": "#contact"
+          "caption": "Wait for Transmission Received confirmation banner"
+        },
+        {
+          "action": "wait",
+          "target": "350",
+          "caption": "Verify settled confirmation banner & reset control",
+          "highlight": "button:has-text('Send Another Inquiry')",
+          "highlight_label": "CONFIRMATION STATE"
         }
       ]
     },

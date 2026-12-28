@@ -9,6 +9,8 @@ interface ThemeContextType {
   setIsCVModalOpen: (open: boolean) => void;
   isSwarmEnabled: boolean;
   toggleSwarm: () => void;
+  introReplayCount: number;
+  triggerIntroReplay: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -45,6 +47,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     () => true
   );
   const [isCVModalOpen, setIsCVModalOpen] = useState<boolean>(false);
+  const [introReplayCount, setIntroReplayCount] = useState<number>(0);
 
   useEffect(() => {
     if (!mounted) return;
@@ -56,6 +59,22 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       document.body.classList.remove('theme-recruiter');
     }
   }, [isRecruiterMode, mounted]);
+
+  useEffect(() => {
+    if (!mounted) return;
+    const handlePointerMove = (e: PointerEvent) => {
+      const target = e.target instanceof Element ? e.target : null;
+      let card = target?.closest<HTMLElement>('.editorial-hover-card') ?? null;
+      while (card) {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--glow-x', `${(e.clientX - rect.left).toFixed(1)}px`);
+        card.style.setProperty('--glow-y', `${(e.clientY - rect.top).toFixed(1)}px`);
+        card = card.parentElement?.closest<HTMLElement>('.editorial-hover-card') ?? null;
+      }
+    };
+    document.addEventListener('pointermove', handlePointerMove, { passive: true });
+    return () => document.removeEventListener('pointermove', handlePointerMove);
+  }, [mounted]);
 
   const toggleRecruiterMode = () => {
     const next = !isRecruiterMode;
@@ -69,6 +88,19 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     window.dispatchEvent(new Event('tsakane-theme-change'));
   };
 
+  const triggerIntroReplay = () => {
+    try {
+      sessionStorage.removeItem('tsakane_intro_seen');
+    } catch {
+      // Ignore storage access errors in restricted browsing contexts
+    }
+    if (!isSwarmEnabled) {
+      localStorage.setItem('tsakane_swarm_enabled', 'true');
+      window.dispatchEvent(new Event('tsakane-theme-change'));
+    }
+    setIntroReplayCount((count) => count + 1);
+  };
+
   return (
     <ThemeContext.Provider
       value={{
@@ -78,6 +110,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         setIsCVModalOpen,
         isSwarmEnabled: mounted ? isSwarmEnabled : true,
         toggleSwarm,
+        introReplayCount,
+        triggerIntroReplay,
       }}
     >
       <div

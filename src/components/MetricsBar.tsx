@@ -49,7 +49,7 @@ export default function MetricsBar() {
           return (
             <div
               key={idx}
-              className={`p-4 rounded-xl flex items-center gap-4 border border-transparent transition-all duration-200 ${
+              className={`editorial-hover-card p-4 rounded-xl flex items-center gap-4 border border-transparent transition-all duration-200 ${
                 isRecruiterMode
                   ? 'hover:bg-blue-50/50'
                   : 'hover:bg-white/[0.03] hover:border-red-500/30'

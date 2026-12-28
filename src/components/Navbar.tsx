@@ -8,10 +8,18 @@ import {
   Menu,
   X,
   MousePointerClick,
+  RotateCcw,
 } from 'lucide-react';
 
 export default function Navbar() {
-  const { isRecruiterMode, toggleRecruiterMode, setIsCVModalOpen, isSwarmEnabled, toggleSwarm } = useTheme();
+  const {
+    isRecruiterMode,
+    toggleRecruiterMode,
+    setIsCVModalOpen,
+    isSwarmEnabled,
+    toggleSwarm,
+    triggerIntroReplay,
+  } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -62,10 +70,18 @@ export default function Navbar() {
                 >
                   TSAKANE.OS
                 </span>
-                <span
-                  className={`w-2 h-2 rounded-full animate-ping ${isRecruiterMode ? 'bg-blue-600' : 'bg-red-500'
+                <span className="relative flex w-2 h-2" aria-hidden="true">
+                  <span
+                    className={`absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping motion-reduce:hidden ${
+                      isRecruiterMode ? 'bg-blue-600' : 'bg-red-500'
                     }`}
-                />
+                  />
+                  <span
+                    className={`relative inline-flex rounded-full w-2 h-2 ${
+                      isRecruiterMode ? 'bg-blue-600' : 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]'
+                    }`}
+                  />
+                </span>
               </div>
               <p
                 className={`text-[10px] font-mono tracking-tight ${isRecruiterMode ? 'text-blue-700 font-bold' : 'text-red-400/80'
@@ -92,22 +108,34 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Header Actions: Swarm Toggle, Recruiter Toggle & CV Trigger */}
+          {/* Header Actions: Replay Intro, Swarm Toggle, Recruiter Toggle & CV Trigger */}
           <div className="hidden sm:flex items-center gap-2.5">
             {!isRecruiterMode && (
-              <button
-                onClick={toggleSwarm}
-                aria-pressed={isSwarmEnabled}
-                className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono transition-all duration-200 border ${
-                  isSwarmEnabled
-                    ? 'bg-red-500/10 border-red-500/40 text-red-400 hover:bg-red-500/20'
-                    : 'bg-[#0A0A0A] border-white/15 text-zinc-400 hover:text-zinc-200'
-                }`}
-                title="Toggle Animated Agent Swarm Cursors"
-              >
-                <MousePointerClick className="w-3.5 h-3.5" />
-                <span>{isSwarmEnabled ? 'Agents: ON' : 'Agents: OFF'}</span>
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={triggerIntroReplay}
+                  aria-label="Replay intro animation"
+                  title="Replay intro"
+                  className="hidden md:inline-flex items-center justify-center w-8 h-8 rounded-full border bg-[#0A0A0A] border-white/15 text-zinc-400 hover:border-red-500/60 hover:text-red-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleSwarm}
+                  aria-pressed={isSwarmEnabled}
+                  className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono transition-all duration-200 border focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+                    isSwarmEnabled
+                      ? 'bg-red-500/10 border-red-500/40 text-red-400 hover:bg-red-500/20'
+                      : 'bg-[#0A0A0A] border-white/15 text-zinc-400 hover:text-zinc-200'
+                  }`}
+                  title="Toggle Animated Agent Swarm Cursors"
+                >
+                  <MousePointerClick className="w-3.5 h-3.5" />
+                  <span>{isSwarmEnabled ? 'Agents: ON' : 'Agents: OFF'}</span>
+                </button>
+              </>
             )}
 
             {/* Recruiter Mode Switch */}

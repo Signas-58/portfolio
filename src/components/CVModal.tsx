@@ -122,13 +122,13 @@ export default function CVModal() {
               </p>
               <p className="flex items-center sm:justify-end gap-1.5">
                 <LinkedinIcon className="w-3.5 h-3.5 text-blue-600" />
-                <a href="https://zw.linkedin.com/in/tsakane-sithole-b39276197" target="_blank" rel="noreferrer" className="hover:text-blue-600">
+                <a href="https://zw.linkedin.com/in/tsakane-sithole-b39276197" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600">
                   linkedin.com/in/tsakane-sithole-b39276197
                 </a>
               </p>
               <p className="flex items-center sm:justify-end gap-1.5">
                 <GithubIcon className="w-3.5 h-3.5 text-blue-600" />
-                <a href="https://github.com/Signas-58" target="_blank" rel="noreferrer" className="hover:text-blue-600">
+                <a href="https://github.com/Signas-58" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600">
                   github.com/Signas-58
                 </a>
               </p>

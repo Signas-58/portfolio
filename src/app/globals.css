@@ -180,111 +180,170 @@ body {
   animation: pulse-crimson 3s infinite;
 }
 
-/* Agentic Box-Building Reveal States: Blank -> Blur -> Typed into Existence -> Built */
-.theme-cyber.swarm-active [data-agent-target] {
+/* Cursor-Tracking Radial Spotlight & Noticeable Card Hover Glow */
+.editorial-hover-card {
+  position: relative;
+  overflow: hidden;
   transition:
-    opacity 450ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
-    outline-color 400ms ease,
-    box-shadow 450ms ease;
+    border-color 220ms ease,
+    box-shadow 260ms ease,
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.theme-cyber.swarm-active [data-agent-target] > * {
-  transition:
-    clip-path 880ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 550ms ease,
-    filter 680ms ease;
-}
-
-.theme-cyber.swarm-active [data-agent-target] > *:nth-child(2) {
-  transition-delay: 130ms;
-}
-
-.theme-cyber.swarm-active [data-agent-target] > *:nth-child(3) {
-  transition-delay: 260ms;
-}
-
-.theme-cyber.swarm-active [data-agent-target] > *:nth-child(4) {
-  transition-delay: 390ms;
-}
-
-.theme-cyber.swarm-active [data-agent-target] > *:nth-child(5) {
-  transition-delay: 500ms;
-}
-
-/* Stage 0: Off-screen / before cursors arrive */
-.theme-cyber.swarm-active [data-agent-target][data-build-state="pending"] {
+.editorial-hover-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
   opacity: 0;
-  transform: translateY(14px) scale(0.98);
-  outline: 1px dashed rgba(56, 189, 248, 0.2);
-  outline-offset: 2px;
+  z-index: 2;
+  transition: opacity 240ms ease;
+  background: radial-gradient(
+    360px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(239, 68, 68, 0.22),
+    rgba(239, 68, 68, 0.07) 42%,
+    transparent 72%
+  );
 }
 
-.theme-cyber.swarm-active [data-agent-target][data-build-state="pending"] > * {
-  opacity: 0;
-  clip-path: inset(0 100% 0 0);
+.theme-recruiter .editorial-hover-card::before {
+  background: radial-gradient(
+    360px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(37, 99, 235, 0.14),
+    rgba(56, 189, 248, 0.05) 45%,
+    transparent 72%
+  );
 }
 
-/* Stage 1: Completely blank wireframe box drawn first */
-.theme-cyber.swarm-active [data-agent-target][data-build-state="blank"] {
+.editorial-hover-card:not([data-build-state="pending"]):not([data-build-state="blank"]):hover::before {
   opacity: 1;
-  transform: translateY(0) scale(1);
-  outline: 1.5px dashed rgba(56, 189, 248, 0.85);
-  outline-offset: 3px;
-  box-shadow: inset 0 0 32px rgba(56, 189, 248, 0.1);
 }
 
-.theme-cyber.swarm-active [data-agent-target="hero-headline"][data-build-state="blank"] {
-  color: transparent !important;
+.theme-cyber .editorial-hover-card:not([data-build-state="pending"]):not([data-build-state="blank"]):hover,
+.theme-cyber.swarm-active .editorial-hover-card[data-build-state="built"]:hover {
+  border-color: rgba(239, 68, 68, 0.85) !important;
+  box-shadow:
+    0 0 0 1px rgba(239, 68, 68, 0.42),
+    0 0 32px rgba(239, 68, 68, 0.36),
+    0 16px 38px rgba(0, 0, 0, 0.85),
+    inset 0 0 28px rgba(239, 68, 68, 0.14) !important;
+  transform: translateY(-2px);
 }
 
-.theme-cyber.swarm-active [data-agent-target][data-build-state="blank"] > * {
-  opacity: 0;
-  clip-path: inset(0 100% 0 0);
-  filter: blur(8px);
+.theme-recruiter .editorial-hover-card:hover {
+  border-color: rgba(37, 99, 235, 0.72) !important;
+  box-shadow:
+    0 0 0 1px rgba(37, 99, 235, 0.26),
+    0 0 26px rgba(37, 99, 235, 0.24),
+    0 12px 30px rgba(37, 99, 235, 0.14),
+    inset 0 0 20px rgba(37, 99, 235, 0.06) !important;
+  transform: translateY(-2px);
 }
 
-/* Stage 2: Blurred spectral sketch begins materializing */
-.theme-cyber.swarm-active [data-agent-target][data-build-state="blur"] {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  outline: 1.5px dashed rgba(239, 68, 68, 0.72);
-  outline-offset: 3px;
-  box-shadow: inset 0 0 28px rgba(239, 68, 68, 0.12);
+@media (prefers-reduced-motion: reduce) {
+  .editorial-hover-card:hover,
+  .theme-cyber.swarm-active .editorial-hover-card[data-build-state="built"]:hover,
+  .theme-recruiter .editorial-hover-card:hover {
+    transform: none;
+  }
 }
 
-.theme-cyber.swarm-active [data-agent-target][data-build-state="blur"] > * {
-  opacity: 0.58;
-  filter: blur(6px);
-  clip-path: inset(0 58% 0 0);
-}
+/* Agentic Box-Building Reveal States (Desktop Dark Swarm Mode Only): Blank -> Blur -> Typed -> Built */
+@media (min-width: 768px) {
+  .theme-cyber.swarm-active [data-agent-target]:not([data-agent-mode]) {
+    transition:
+      opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 600ms cubic-bezier(0.16, 1, 0.3, 1),
+      outline-color 450ms ease,
+      box-shadow 500ms ease;
+  }
 
-/* Stage 3: Information types / sweeps left-to-right into crisp focus */
-.theme-cyber.swarm-active [data-agent-target][data-build-state="typing"] {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  outline: 1px dashed rgba(239, 68, 68, 0.35);
-  outline-offset: 2px;
-}
+  .theme-cyber.swarm-active [data-agent-target]:not([data-agent-mode]) > * {
+    transition:
+      opacity 260ms ease,
+      filter 280ms ease;
+  }
 
-.theme-cyber.swarm-active [data-agent-target][data-build-state="typing"] > * {
-  opacity: 1;
-  filter: blur(0px);
-  clip-path: inset(0 0% 0 0);
-}
+  /* Stage 0: Unbuilt until SwarmCursors physically arrive */
+  .theme-cyber.swarm-active [data-agent-target]:not([data-agent-mode]):not([data-build-state]),
+  .theme-cyber.swarm-active [data-agent-target]:not([data-agent-mode])[data-build-state="pending"] {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+    outline: 1px dashed rgba(56, 189, 248, 0.25);
+    outline-offset: 2px;
+  }
 
-/* Stage 4: Settled & built */
-.theme-cyber.swarm-active [data-agent-target][data-build-state="built"] {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  outline: 1.5px solid transparent;
-  outline-offset: 0px;
-}
+  .theme-cyber.swarm-active [data-agent-target]:not([data-agent-mode]):not([data-build-state]) > *,
+  .theme-cyber.swarm-active [data-agent-target]:not([data-agent-mode])[data-build-state="pending"] > * {
+    opacity: 0;
+  }
 
-.theme-cyber.swarm-active [data-agent-target][data-build-state="built"] > * {
-  opacity: 1;
-  filter: none;
-  clip-path: none;
+  /* Blueprint & Clone containers stay hidden until cursors reach them */
+  .theme-cyber.swarm-active [data-agent-target][data-agent-mode]:not([data-build-state]),
+  .theme-cyber.swarm-active [data-agent-target][data-agent-mode][data-build-state="pending"] {
+    opacity: 0;
+  }
+
+  /* Stage 1: Empty wireframe box + bright sky-blue Figma overlay drawn by SwarmCursors */
+  .theme-cyber.swarm-active [data-agent-target]:not([data-agent-mode])[data-build-state="blank"] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    outline: 1.5px dashed rgba(56, 189, 248, 0.85);
+    outline-offset: 3px;
+    box-shadow: inset 0 0 36px rgba(56, 189, 248, 0.14);
+  }
+
+  .theme-cyber.swarm-active [data-agent-target="hero-headline"][data-build-state="blank"] {
+    color: transparent !important;
+  }
+
+  .theme-cyber.swarm-active [data-agent-target]:not([data-agent-mode])[data-build-state="blank"] > * {
+    opacity: 0;
+    filter: blur(8px);
+  }
+
+  /* Stage 2: Blurred frame sketch while text stays empty ready to type */
+  .theme-cyber.swarm-active [data-agent-target]:not([data-agent-mode])[data-build-state="blur"] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    outline: 1.5px dashed rgba(239, 68, 68, 0.72);
+    outline-offset: 3px;
+    box-shadow: inset 0 0 28px rgba(239, 68, 68, 0.12);
+  }
+
+  .theme-cyber.swarm-active [data-agent-target]:not([data-agent-mode])[data-build-state="blur"] > * {
+    opacity: 0.48;
+    filter: blur(5px);
+  }
+
+  /* Stage 3: Container sharpens instantaneously while JS types every character at high speed */
+  .theme-cyber.swarm-active [data-agent-target]:not([data-agent-mode])[data-build-state="typing"] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    outline: 1px dashed rgba(239, 68, 68, 0.35);
+    outline-offset: 2px;
+  }
+
+  .theme-cyber.swarm-active [data-agent-target]:not([data-agent-mode])[data-build-state="typing"] > * {
+    opacity: 1;
+    filter: blur(0px);
+    clip-path: none;
+  }
+
+  /* Stage 4: Settled & built */
+  .theme-cyber.swarm-active [data-agent-target][data-build-state="built"] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    outline: 1.5px solid transparent;
+    outline-offset: 0px;
+  }
+
+  .theme-cyber.swarm-active [data-agent-target]:not([data-agent-mode])[data-build-state="built"] > * {
+    opacity: 1;
+    filter: none;
+    clip-path: none;
+  }
 }
 
 .theme-recruiter [data-agent-target] {

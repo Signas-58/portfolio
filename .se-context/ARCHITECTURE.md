@@ -15,7 +15,7 @@ Next.js `16.4.2` (App Router + Turbopack) and React `19.3.0` application styled 
 | **Interactive Labs** | F.R.I.D.A.Y. simulated intent terminal & GitHub `@Signas-58` telemetry dashboard | `src/components/AILab.tsx`, `src/components/GithubDashboard.tsx` | GitHub Public API (client fetch) |
 | **Contact & Health APIs** | Inquiry form UI + hardened Brevo route + `/api/health` liveness endpoint | `src/components/Contact.tsx`, `src/app/api/contact/route.ts`, `src/app/api/health/route.ts` | Brevo HTTP API (`BREVO_API_KEY`) |
 | **Smoke Tests** | Zero-dep verification of headers, `/api/health`, `/api/contact`, and timeout guards | `tests/smoke.test.mjs` | Node `node:test` |
-| **Ambient Effects** | Crimson/blue canvas particles & 60fps element-anchored `SwarmCursors` overlay | `src/components/ParticleBackground.tsx`, `src/components/SwarmCursors.tsx` | `requestAnimationFrame`, `ThemeContext` |
+| **Ambient & Motion** | Crimson/blue canvas particles, `TS` boot launch (`IntroSwarmSplash`), `BlueprintReveal`, `CloneCardGrid`, & 60fps `SwarmCursors` | `ParticleBackground.tsx`, `IntroSwarmSplash.tsx`, `BlueprintReveal.tsx`, `CloneCardGrid.tsx`, `SwarmCursors.tsx` | `requestAnimationFrame`, `IntersectionObserver`, `ThemeContext` |
 
 ## 3. Data & Execution Flow
 1. **Page Render & Theme Hydration:** `ThemeProvider` reads `localStorage.tsakane_recruiter_mode` on mount and toggles `.theme-recruiter` on `<html>`, `<body>`, and root wrapper.

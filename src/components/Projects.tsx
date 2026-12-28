@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import { ArchitectureLayer, Project } from '@/types';
 import { useTheme } from '@/context/ThemeContext';
 import ProjectModal from './ProjectModal';
+import BlueprintReveal from './BlueprintReveal';
+import CloneCardGrid from './CloneCardGrid';
 import { GithubIcon } from './Icons';
 import {
   Layers,
@@ -232,7 +234,7 @@ export default function Projects() {
     <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20 space-y-16">
       {/* FLAGSHIP DEPLOYMENT: Interactive Layer-by-Layer Architecture */}
       <div>
-        <div className="mb-10">
+        <BlueprintReveal dimensionLabel="640 × 84" className="mb-10">
           <div className="flex items-center gap-2 mb-2">
             <span className={`w-2 h-2 rounded-full ${isRecruiterMode ? 'bg-blue-600' : 'bg-red-500'}`} />
             <span
@@ -257,11 +259,11 @@ export default function Projects() {
           >
             Inspect each architectural layer of <strong className={isRecruiterMode ? 'text-slate-900' : 'text-zinc-100'}>F.R.I.D.A.Y.</strong> — my modular autonomous voice &amp; workflow engine.
           </p>
-        </div>
+        </BlueprintReveal>
 
         <div
           data-agent-target="flagship-card"
-          className={`rounded-2xl border p-6 sm:p-8 transition-all duration-300 ${
+          className={`editorial-hover-card rounded-2xl border p-6 sm:p-8 transition-all duration-300 ${
             isRecruiterMode
               ? 'bg-white/95 border-blue-200/80 shadow-md text-slate-800'
               : 'bg-[#0A0A0A] border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.75)] text-zinc-200'
@@ -273,7 +275,7 @@ export default function Projects() {
               isRecruiterMode ? 'border-blue-100' : 'border-white/10'
             }`}
           >
-            <div className="space-y-2 max-w-2xl">
+            <BlueprintReveal variant="flagship" dimensionLabel="720 × 108" className="space-y-2 max-w-2xl">
               <div className="flex flex-wrap items-center gap-2">
                 <span
                   className={`text-[10px] font-mono uppercase px-2.5 py-0.5 rounded border ${
@@ -304,9 +306,17 @@ export default function Projects() {
               <p className={`text-xs sm:text-sm leading-relaxed ${isRecruiterMode ? 'text-slate-600' : 'text-zinc-400'}`}>
                 Engineered in Python 3.11 for deterministic command routing, local OpenAI Whisper speech transcription, LLM fallback reasoning, and safe OS-level automation.
               </p>
-            </div>
+            </BlueprintReveal>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 flex-shrink-0 font-mono">
+            <CloneCardGrid
+              sourcePreview={{
+                badge: 'TELEMETRY',
+                title: '<1.2s',
+                subtitle: 'Intent Latency',
+              }}
+              className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 flex-shrink-0 font-mono"
+              compact
+            >
               {[
                 { val: '<1.2s', label: 'Intent Latency' },
                 { val: '4 Layers', label: 'Modular Stack' },
@@ -315,7 +325,7 @@ export default function Projects() {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className={`px-4 py-3 rounded-xl border text-center ${
+                  className={`editorial-hover-card px-4 py-3 rounded-xl border text-center ${
                     isRecruiterMode
                       ? 'bg-blue-50/60 border-blue-200/80'
                       : 'bg-[#050505] border-white/10'
@@ -333,7 +343,7 @@ export default function Projects() {
                   </span>
                 </div>
               ))}
-            </div>
+            </CloneCardGrid>
           </div>
 
           {/* Keyboard-Accessible Layer Tabs */}
@@ -489,7 +499,7 @@ export default function Projects() {
       {/* THE SYSTEMS MATRIX: Filterable Engineering Grid */}
       <div>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div>
+          <BlueprintReveal dimensionLabel="560 × 88">
             <div className="flex items-center gap-2 mb-2">
               <Cpu className={`w-3.5 h-3.5 ${isRecruiterMode ? 'text-blue-600' : 'text-red-500'}`} />
               <span
@@ -514,7 +524,7 @@ export default function Projects() {
             >
               Filter across autonomous AI, resilient offline-first web applications, digital banking analytics, and defensive infrastructure labs.
             </p>
-          </div>
+          </BlueprintReveal>
 
           {/* Keyboard-Accessible Filter Pills */}
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter systems by category">
@@ -543,12 +553,18 @@ export default function Projects() {
         </div>
 
         {/* Systems Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project, idx) => (
+        <CloneCardGrid
+          sourcePreview={{
+            badge: PROJECTS_DATA[0].codeId,
+            title: PROJECTS_DATA[0].title,
+            subtitle: PROJECTS_DATA[0].description,
+          }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {filteredProjects.map((project) => (
             <div
               key={project.id}
-              data-agent-target={`matrix-card-${idx}`}
-              className={`group rounded-2xl border p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden ${
+              className={`editorial-hover-card group h-full rounded-2xl border p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden ${
                 isRecruiterMode
                   ? 'bg-white/90 border-blue-200/70 hover:border-blue-400 hover:shadow-[0_8px_30px_rgba(37,99,235,0.12)] text-slate-800'
                   : 'bg-[#0A0A0A] border-white/10 hover:border-red-500/50 hover:shadow-[0_12px_32px_rgba(0,0,0,0.8)] text-zinc-200'
@@ -652,7 +668,7 @@ export default function Projects() {
               </div>
             </div>
           ))}
-        </div>
+        </CloneCardGrid>
       </div>
 
       {/* Case Study Modal */}

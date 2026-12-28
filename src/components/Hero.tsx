@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useTheme } from '@/context/ThemeContext';
+import CloneCardGrid from './CloneCardGrid';
 import {
   Shield,
   Cpu,
@@ -235,7 +236,7 @@ export default function Hero() {
             {/* Primary Identity Frame (Drop-in ready for public/portrait.jpg if added later) */}
             <div
               data-agent-target="hero-identity"
-              className={`relative rounded-2xl border p-6 overflow-hidden transition-all duration-300 ${
+              className={`editorial-hover-card relative rounded-2xl border p-6 overflow-hidden transition-all duration-300 ${
                 isRecruiterMode
                   ? 'bg-white/95 border-blue-200/80 shadow-md'
                   : 'bg-[#0A0A0A] border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.85)]'
@@ -348,14 +349,21 @@ export default function Hero() {
             </div>
 
             {/* Stacked Floating Telemetry Role Cards */}
-            <div className="space-y-2.5">
-              {roleCards.map((card, i) => {
+            <CloneCardGrid
+              sourcePreview={{
+                badge: roleCards[0].tag,
+                title: roleCards[0].title,
+                subtitle: roleCards[0].sub,
+              }}
+              className="space-y-2.5"
+              compact
+            >
+              {roleCards.map((card) => {
                 const Icon = card.icon;
                 return (
                   <div
                     key={card.title}
-                    data-agent-target={`hero-role-${i}`}
-                    className={`p-3.5 rounded-xl border flex items-center justify-between gap-3 transition-all duration-200 ${
+                    className={`editorial-hover-card p-3.5 rounded-xl border flex items-center justify-between gap-3 transition-all duration-200 ${
                       isRecruiterMode
                         ? 'bg-white/90 border-blue-200/70 hover:border-blue-400 shadow-xs'
                         : 'bg-[#0A0A0A] border-white/10 hover:border-red-500/40'
@@ -392,7 +400,7 @@ export default function Hero() {
                   </div>
                 );
               })}
-            </div>
+            </CloneCardGrid>
           </motion.div>
         </div>
       </div>

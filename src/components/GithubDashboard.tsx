@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useTheme } from '@/context/ThemeContext';
+import BlueprintReveal from './BlueprintReveal';
 import { GithubUserData } from '@/types';
 import { GithubIcon } from './Icons';
 import {
@@ -83,18 +84,22 @@ export default function GithubDashboard() {
   return (
     <section id="github" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
       {/* Section Header */}
-      <div className="mb-12">
+      <BlueprintReveal dimensionLabel="640 × 84" className="mb-12">
         <div className="flex items-center gap-2 mb-2">
           <span className={`w-2 h-2 rounded-full ${isRecruiterMode ? 'bg-blue-600' : 'bg-red-500'}`} />
-          <span className={`text-xs font-mono uppercase tracking-widest ${
-            isRecruiterMode ? 'text-blue-700 font-bold' : 'text-red-400'
-          }`}>
+          <span
+            className={`text-xs font-mono uppercase tracking-widest ${
+              isRecruiterMode ? 'text-blue-700 font-bold' : 'text-red-400'
+            }`}
+          >
             06 // OPEN SOURCE TELEMETRY
           </span>
         </div>
-        <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${
-          isRecruiterMode ? 'text-slate-900' : 'text-[#F8FAFC]'
-        }`}>
+        <h2
+          className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${
+            isRecruiterMode ? 'text-slate-900' : 'text-[#F8FAFC]'
+          }`}
+        >
           Developer Dashboard
         </h2>
         <p
@@ -105,13 +110,13 @@ export default function GithubDashboard() {
           Real-time activity and public repository insights from GitHub profile{' '}
           <code className={isRecruiterMode ? 'text-blue-700 font-bold' : 'text-red-400'}>@Signas-58</code>.
         </p>
-      </div>
+      </BlueprintReveal>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Profile Card */}
         <div
           data-agent-target="github-profile"
-          className={`lg:col-span-4 p-6 sm:p-8 rounded-2xl border space-y-6 ${
+          className={`editorial-hover-card lg:col-span-4 p-6 sm:p-8 rounded-2xl border space-y-6 ${
             isRecruiterMode
               ? 'bg-white/90 border-blue-200/70 text-slate-800 shadow-sm'
               : 'bg-[#0A0A0A] border-white/10 text-zinc-300'
@@ -207,7 +212,7 @@ export default function GithubDashboard() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-agent-target={`github-repo-${i}`}
-                className={`p-5 rounded-xl border flex flex-col justify-between transition-all duration-300 group ${
+                className={`editorial-hover-card p-5 rounded-xl border flex flex-col justify-between transition-all duration-300 group ${
                   isRecruiterMode
                     ? 'bg-white/90 border-blue-200/70 hover:border-blue-400 hover:shadow-md shadow-xs'
                     : 'bg-[#0A0A0A] border-white/10 hover:border-red-500/50'
@@ -244,7 +249,7 @@ export default function GithubDashboard() {
           {/* Language Breakdown Bar */}
           <div
             data-agent-target="github-dist"
-            className={`p-6 rounded-2xl border space-y-4 ${
+            className={`editorial-hover-card p-6 rounded-2xl border space-y-4 ${
               isRecruiterMode
                 ? 'bg-white/90 border-blue-200/70 shadow-sm'
                 : 'bg-[#0A0A0A] border-white/10'

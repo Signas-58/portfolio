@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useTheme } from '@/context/ThemeContext';
+import BlueprintReveal from './BlueprintReveal';
 import {
   Server,
   Database,
@@ -39,7 +40,7 @@ export default function About() {
   return (
     <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
       {/* Section Header */}
-      <div className="mb-12">
+      <BlueprintReveal dimensionLabel="610 × 84" className="mb-12">
         <div className="flex items-center gap-2 mb-2">
           <span className={`w-2 h-2 rounded-full ${isRecruiterMode ? 'bg-blue-600' : 'bg-red-500'}`} />
           <span
@@ -64,13 +65,13 @@ export default function About() {
         >
           Bridging Information Systems management, IT support, and modern AI automation to build practical enterprise solutions.
         </p>
-      </div>
+      </BlueprintReveal>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Main Narrative Card */}
         <div
           data-agent-target="about-narrative"
-          className={`lg:col-span-7 p-6 sm:p-8 rounded-2xl border space-y-6 ${
+          className={`editorial-hover-card lg:col-span-7 p-6 sm:p-8 rounded-2xl border space-y-6 ${
             isRecruiterMode
               ? 'bg-white/90 border-blue-200/70 text-slate-800 shadow-sm'
               : 'bg-[#0A0A0A] border-white/10 text-zinc-300'
@@ -143,7 +144,7 @@ export default function About() {
               <div
                 key={i}
                 data-agent-target={`about-comp-${i}`}
-                className={`p-5 rounded-xl border transition-all duration-300 ${
+                className={`editorial-hover-card p-5 rounded-xl border transition-all duration-300 ${
                   isRecruiterMode
                     ? 'bg-white/90 border-blue-200/70 hover:border-blue-400 hover:shadow-[0_4px_20px_rgba(37,99,235,0.1)] shadow-xs'
                     : 'bg-[#0A0A0A] border-white/10 hover:border-red-500/40'

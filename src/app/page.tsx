@@ -3,6 +3,7 @@
 import React from 'react';
 import { useTheme } from '@/context/ThemeContext';
 import ParticleBackground from '@/components/ParticleBackground';
+import IntroSwarmSplash from '@/components/IntroSwarmSplash';
 import SwarmCursors from '@/components/SwarmCursors';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
@@ -28,6 +29,9 @@ export default function Home() {
     >
       {/* Zero-G Particle background */}
       <ParticleBackground />
+
+      {/* Silent Monogram Launch Swarm (First Session / Manual Replay) */}
+      <IntroSwarmSplash />
 
       {/* Multi-Agent Swarm Cursors (Dark Mode Desktop Only) */}
       <SwarmCursors />

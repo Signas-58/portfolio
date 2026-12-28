@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useTheme } from '@/context/ThemeContext';
+import BlueprintReveal from './BlueprintReveal';
 import {
   Code,
   Database,
@@ -100,7 +101,7 @@ export default function Skills() {
   return (
     <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
       {/* Section Header */}
-      <div className="mb-12">
+      <BlueprintReveal dimensionLabel="560 × 84" className="mb-12">
         <div className="flex items-center gap-2 mb-2">
           <span className={`w-2 h-2 rounded-full ${isRecruiterMode ? 'bg-blue-600' : 'bg-red-500'}`} />
           <span className={`text-xs font-mono uppercase tracking-widest ${
@@ -121,7 +122,7 @@ export default function Skills() {
         >
           Practical technical skills grounded in Information Systems academic training, enterprise digital banking operations, and applied projects.
         </p>
-      </div>
+      </BlueprintReveal>
 
       {/* 6 Skill Category Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -131,7 +132,7 @@ export default function Skills() {
             <div
               key={group.title}
               data-agent-target={`skill-card-${idx}`}
-              className={`p-6 rounded-2xl border space-y-4 transition-all duration-300 ${
+              className={`editorial-hover-card p-6 rounded-2xl border space-y-4 transition-all duration-300 ${
                 isRecruiterMode
                   ? 'bg-white/90 border-blue-200/70 hover:border-blue-400 hover:shadow-[0_8px_30px_rgba(37,99,235,0.1)] shadow-xs text-slate-800'
                   : 'bg-[#0A0A0A] border-white/10 hover:border-red-500/45 text-zinc-200'
@@ -194,7 +195,7 @@ export default function Skills() {
       {/* Currently Exploring Radar */}
       <div
         data-agent-target="skill-radar"
-        className={`mt-10 p-6 rounded-2xl border ${
+        className={`editorial-hover-card mt-10 p-6 rounded-2xl border ${
           isRecruiterMode
             ? 'bg-white/90 border-blue-200/70 shadow-sm'
             : 'bg-[#0A0A0A] border-white/10'

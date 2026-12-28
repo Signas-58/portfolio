@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useTheme } from '@/context/ThemeContext';
+import BlueprintReveal from './BlueprintReveal';
 import { GithubIcon, LinkedinIcon, TelegramIcon } from './Icons';
 import {
   Mail,
@@ -104,7 +105,7 @@ export default function Contact() {
   return (
     <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
       {/* Section Header */}
-      <div className="mb-12">
+      <BlueprintReveal dimensionLabel="680 × 84" className="mb-12">
         <div className="flex items-center gap-2 mb-2">
           <span className={`w-2 h-2 rounded-full ${isRecruiterMode ? 'bg-blue-600' : 'bg-red-500'}`} />
           <span className={`text-xs font-mono uppercase tracking-widest ${
@@ -125,14 +126,14 @@ export default function Contact() {
         >
           Open to ICT Graduate Trainee positions, Systems Support, Data &amp; BI Analysis, and AI integration engineering roles.
         </p>
-      </div>
+      </BlueprintReveal>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Contact Information & Channels */}
         <div className="lg:col-span-5 space-y-6">
           <div
             data-agent-target="contact-channels"
-            className={`p-6 sm:p-8 rounded-2xl border space-y-6 ${
+            className={`editorial-hover-card p-6 sm:p-8 rounded-2xl border space-y-6 ${
               isRecruiterMode
                 ? 'bg-white/90 border-blue-200/70 text-slate-800 shadow-sm'
                 : 'bg-[#0A0A0A] border-white/10 text-zinc-300'
@@ -154,7 +155,7 @@ export default function Contact() {
                     href={m.href}
                     target={m.href.startsWith('http') ? '_blank' : undefined}
                     rel="noopener noreferrer"
-                    className={`p-3 rounded-xl border flex items-center gap-3 transition-colors ${
+                    className={`editorial-hover-card p-3 rounded-xl border flex items-center gap-3 transition-colors ${
                       isRecruiterMode
                         ? 'bg-blue-50/50 border-blue-200/80 hover:bg-blue-50 hover:border-blue-400'
                         : 'bg-[#050505] border-white/10 hover:border-red-500/50'
@@ -204,7 +205,7 @@ export default function Contact() {
         {/* Contact Form (Protected from SwarmCursors disturbance) */}
         <div
           data-swarm-exclude="true"
-          className={`lg:col-span-7 p-6 sm:p-8 rounded-2xl border ${
+          className={`editorial-hover-card lg:col-span-7 p-6 sm:p-8 rounded-2xl border ${
             isRecruiterMode
               ? 'bg-white/90 border-blue-200/70 text-slate-800 shadow-sm'
               : 'bg-[#0A0A0A] border-white/10 text-zinc-200'

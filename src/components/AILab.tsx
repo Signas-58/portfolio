@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import { useTheme } from '@/context/ThemeContext';
+import BlueprintReveal from './BlueprintReveal';
 import {
   Send,
   Bot,
@@ -681,7 +682,7 @@ To protect service availability, this interactive preview allows 6 exploratory q
   return (
     <section id="ai-lab" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
       {/* Section Header */}
-      <div className="mb-12">
+      <BlueprintReveal dimensionLabel="640 × 92" className="mb-12">
         <div className="flex items-center gap-2 mb-2">
           <span className={`w-2 h-2 rounded-full ${isRecruiterMode ? 'bg-blue-600' : 'bg-red-500'}`} />
           <span className={`text-xs font-mono uppercase tracking-widest ${
@@ -702,11 +703,11 @@ To protect service availability, this interactive preview allows 6 exploratory q
         >
           An interactive demo preview of FRIDAY&apos;s intent engine with a 6-query session guardrail. Ask common practical questions (*&quot;Who made you?&quot;*, *&quot;What time is it?&quot;*, *&quot;How do you work?&quot;*) or test out the developer jokes (which are 100% exempt from the query count).
         </p>
-      </div>
+      </BlueprintReveal>
 
       <div
         data-agent-target="ai-lab-terminal"
-        className={`rounded-2xl border overflow-hidden transition-all duration-300 ${
+        className={`editorial-hover-card rounded-2xl border overflow-hidden transition-all duration-300 ${
           isRecruiterMode
             ? 'bg-white/95 border-blue-200/80 shadow-md'
             : 'bg-[#0A0A0A] border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.85)]'
