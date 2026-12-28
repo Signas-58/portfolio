@@ -1,10 +1,10 @@
 # TsakaneOS Portfolio — Architecture (`ARCHITECTURE.md`)
 
-> **Last Updated:** 2026-12-20  
+> **Last Updated:** 2026-12-28  
 > **Managed by:** Roberta SE Toolkit
 
 ## 1. System Overview
-Next.js `16.4.2` (App Router + Turbopack) and React `19.3.0` application styled with Tailwind CSS v4, Framer Motion, and Lucide icons, deployed on Vercel at `tsakane.co.zw`.
+Next.js `16.5.3` (App Router + Turbopack) and React `19.3.0` application styled with Tailwind CSS v4, Framer Motion, and Lucide icons, deployed on Vercel at `tsakane.co.zw`.
 
 ## 2. Module Map & Boundaries
 | Module | Responsibility | Entry Point / Key Files | Dependencies |

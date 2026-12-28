@@ -4,6 +4,7 @@
 > **Managed by:** Roberta SE Toolkit
 
 ## Completed
+- [x] (2026-12-28) Security Upgrade: Merged `security/next-upgrade` (`next@16.4.2 -> 16.5.3`, `eslint-config-next@16.5.3`, `experimental.agentUpgrade: "security"`), resolving `TD-001`.
 - [x] (2026-12-28) Released v0.4.3: Part L: Noticeable multi-layered card hover glow and cursor-tracking radial spotlight across Dark Editorial and Recruiter Light modes
 - [x] (2026-12-28) Part L: Added shared .editorial-hover-card glow utility & delegated pointermove spotlight (--glow-x/--glow-y) across all 47 portfolio cards in Dark Editorial and Recruiter modes (verified crimson/blue glow telemetry, tsc, eslint, 6/6 smoke tests, next build).
 - [x] (2026-12-27) Released v0.4.2: Part K: High-speed character-by-character typing and live Range-tracked caret across cards, BlueprintReveal, and rewritten CloneCardGrid cards
@@ -27,10 +28,10 @@
 - [x] (2026-12-18) **Part C:** Hardened `/api/contact` (JSON guard, honeypot trap, IP sliding-window `429` rate limit, strict field validation, `8s` `AbortController` timeout), added security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `CSP`) in `next.config.ts`, cleaned unused icon imports (`tsc --noEmit` 0 errors, `eslint` 0 errors, live HTTP probe verified `200`/`400`/`429` & security headers).
 
 ## In Progress
-- [ ] Local preview live at `http://localhost:3000` (`task-1854`); awaiting user sign-off before committing/pushing to `origin/main` (`tsakane.co.zw`).
+- None (all Part G–L features and Next.js `16.5.3` security upgrade verified and ready on `main`).
 
 ## Pending
-- [ ] Optional Next.js patch upgrade (`next@16.4.2`, tracked in `TECH_DEBT.md` `TD-001`) if requested.
+- None (`TD-002` and `TD-003` documented in `TECH_DEBT.md` for optional future polish).
 
 ## Technical Debt & Follow-Ups
 - See `.se-context/TECH_DEBT.md` (`TD-001` Next.js security advisory upgrade, `TD-002` stateless rate limiter note, `TD-003` GitHub avatar `<img>` warning).
